@@ -1,13 +1,18 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import CTAButton from '@/components/CTAButton'
 import { articulos } from '@/lib/blog-articulos'
 
 export const metadata: Metadata = {
-  title: 'Blog — Guías y consejos para propietarios que quieren alquilar sin riesgos',
+  title: { absolute: 'Blog para propietarios: alquilar sin riesgos | Renttia' },
   description:
-    'Artículos y guías sobre inquiokupación, impagos, Rent to Rent y cómo alquilar tu piso de forma segura en Zaragoza y Huesca.',
-  alternates: { canonical: 'https://renttia.es/blog' },
+    'Guías claras para propietarios: impagos, inquiokupación, Ley de Vivienda, contratos y rent to rent. Lo que necesitas saber antes de alquilar tu piso.',
+  alternates: { canonical: '/blog' },
+  openGraph: {
+    title: 'Blog para propietarios: alquilar sin riesgos | Renttia',
+    url: '/blog',
+  },
 }
 
 const categorias = ['Todos', 'Guías para propietarios', 'Legal y fiscal', 'Mercado inmobiliario', 'Gestión inmobiliaria']
@@ -31,7 +36,7 @@ export default function BlogPage() {
           <div className="max-w-2xl">
             <p className="font-sans text-sm font-semibold mb-3" style={{ color: '#F5C842' }}>Recursos y consejos</p>
             <h1 className="font-serif text-white text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight mb-4">
-              Blog de Renttia
+              Blog para propietarios: alquilar sin riesgos
             </h1>
             <p className="font-sans text-white/90 text-base leading-relaxed">
               Guías, análisis de mercado y consejos prácticos sobre gestión profesional de inmuebles
@@ -69,10 +74,13 @@ export default function BlogPage() {
           <Link href={`/blog/${destacado.slug}`}
             className="group grid lg:grid-cols-2 gap-8 bg-white rounded-3xl border border-gray-100 overflow-hidden hover:shadow-xl hover:border-cta/15 transition-all duration-300">
             <div className="relative h-64 lg:h-auto overflow-hidden bg-navy-50">
-              <img
+              <Image
                 src={destacado.imagen}
                 alt={destacado.titulo}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/10 to-transparent" />
             </div>
@@ -106,11 +114,12 @@ export default function BlogPage() {
                 className="group flex flex-col bg-white rounded-3xl border border-gray-100 overflow-hidden hover:shadow-xl hover:border-cta/15 hover:-translate-y-0.5 transition-all duration-300">
                 {/* Imagen */}
                 <div className="relative h-48 overflow-hidden bg-navy-50 shrink-0">
-                  <img
+                  <Image
                     src={art.imagen}
                     alt={art.titulo}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/15 to-transparent" />
                 </div>

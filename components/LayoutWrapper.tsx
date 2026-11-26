@@ -13,6 +13,7 @@ const RUTAS_SIN_LAYOUT = [
   '/normativa-vivienda',
   '/reforma-incluida',
   '/guia-propietario',
+  '/guia',
 ]
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {

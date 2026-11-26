@@ -10,9 +10,9 @@ const reviews = [
   { nombre: 'Laura Q.', ciudad: 'Huesca', texto: 'El contrato es muy claro. Sin comisiones ocultas, sin sorpresas. Justo lo que necesitaba.', estrellas: 5 },
   { nombre: 'Cristina J.', ciudad: 'Huesca', texto: 'Después de años con inquilinos problemáticos, Renttia ha sido un soplo de aire fresco. Muy recomendable.', estrellas: 5 },
   { nombre: 'Pilar W.', ciudad: 'Huesca', texto: 'Desde la primera llamada hasta la firma, todo fue fluido y transparente. Gran experiencia.', estrellas: 5 },
-  { nombre: 'Carmen R.', ciudad: 'Zaragoza', texto: 'Llevo dos años cobrando puntualmente el día 1. No he tenido que llamar ni una sola vez. Ojalá lo hubiera conocido antes.', estrellas: 5 },
-  { nombre: 'Antonio L.', ciudad: 'Zaragoza', texto: 'Muy serios y transparentes desde el primer contacto. El contrato es claro y sin letra pequeña.', estrellas: 5 },
-  { nombre: 'Marta S.', ciudad: 'Zaragoza', texto: 'Mi piso llevaba meses vacío. En tres semanas desde que contacté con Renttia ya estaba todo firmado.', estrellas: 5 },
+  { nombre: 'Carmen R.', ciudad: 'Huesca', texto: 'Llevo dos años cobrando puntualmente el día 1. No he tenido que llamar ni una sola vez. Ojalá lo hubiera conocido antes.', estrellas: 5 },
+  { nombre: 'Antonio L.', ciudad: 'Huesca', texto: 'Muy serios y transparentes desde el primer contacto. El contrato es claro y sin letra pequeña.', estrellas: 5 },
+  { nombre: 'Marta S.', ciudad: 'Huesca', texto: 'Mi piso llevaba meses vacío. En tres semanas desde que contacté con Renttia ya estaba todo firmado.', estrellas: 5 },
 ]
 
 function StarIcon() {
@@ -46,7 +46,7 @@ function ReviewCard({ r }: { r: typeof reviews[0] }) {
 
 export default function ReviewsTicker() {
   return (
-    <section className="py-14 sm:py-20 bg-[#f0f5fb] overflow-hidden">
+    <section className="pt-24 pb-14 sm:pt-28 sm:pb-20 fade-top-navy overflow-hidden">
       <div className="text-center mb-8 sm:mb-10 px-4">
         <span className="section-label">Opiniones reales</span>
         <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light">
@@ -66,7 +66,7 @@ export default function ReviewsTicker() {
       <div className="mb-3 sm:mb-4">
         <div className="reviews-left">
           {[...Array(2)].map((_, rep) => (
-            <div key={rep} className="flex gap-3 sm:gap-4 pr-3 sm:pr-4">
+            <div key={rep} className="flex gap-3 sm:gap-4 pr-3 sm:pr-4" aria-hidden={rep === 1 ? true : undefined}>
               {reviews.slice(0, 6).map((r, i) => <ReviewCard key={i} r={r} />)}
             </div>
           ))}
@@ -77,7 +77,7 @@ export default function ReviewsTicker() {
       <div>
         <div className="reviews-right">
           {[...Array(2)].map((_, rep) => (
-            <div key={rep} className="flex gap-3 sm:gap-4 pr-3 sm:pr-4">
+            <div key={rep} className="flex gap-3 sm:gap-4 pr-3 sm:pr-4" aria-hidden={rep === 1 ? true : undefined}>
               {reviews.slice(6).map((r, i) => <ReviewCard key={i} r={r} />)}
             </div>
           ))}

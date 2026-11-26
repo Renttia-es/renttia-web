@@ -3,6 +3,7 @@ import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import LayoutWrapper from '@/components/LayoutWrapper'
+import { SITE_URL } from '@/lib/site'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -20,9 +21,9 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://renttia.es'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Renttia | Gestión Profesional de Inmuebles y Alquiler de Habitaciones Premium',
+    default: 'Renttia · Alquiler garantizado sin impagos',
     template: '%s | Renttia',
   },
   description:
@@ -38,9 +39,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_ES',
-    url: 'https://renttia.es',
+    url: SITE_URL,
     siteName: 'Renttia',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Renttia' }],
   },
   twitter: { card: 'summary_large_image' },
 }
@@ -49,14 +49,16 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'RealEstateAgent',
   name: 'Renttia',
-  url: 'https://renttia.es',
-  logo: 'https://renttia.es/logo.png',
-  description: 'Gestión profesional de inmuebles en Zaragoza y Huesca. Alquiler garantizado el día 1, sin impagos ni gestión para el propietario.',
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.png`,
+  description: 'Gestión profesional de inmuebles en Zaragoza, Huesca, Logroño y Burgos. Alquiler garantizado el día 1, sin impagos ni gestión para el propietario.',
   email: 'hola@renttia.es',
   telephone: '+34692876136',
   areaServed: [
     { '@type': 'City', name: 'Zaragoza' },
     { '@type': 'City', name: 'Huesca' },
+    { '@type': 'City', name: 'Logroño' },
+    { '@type': 'City', name: 'Burgos' },
   ],
   sameAs: ['https://www.facebook.com/renttia'],
 }
@@ -68,6 +70,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* Marca que hay JS para habilitar los revelados al hacer scroll;
+            sin JS el contenido queda visible por defecto. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js')` }}
         />
       </head>
       <body>

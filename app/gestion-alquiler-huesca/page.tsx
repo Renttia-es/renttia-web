@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 import LandingPropietario from '@/components/LandingPropietario'
 
 export const metadata: Metadata = {
-  title: 'Gestión Profesional de Alquiler en Huesca | Alquiler Garantizado',
+  title: { absolute: 'Gestión de alquiler en Huesca: cobra cada mes | Renttia' },
   description:
-    'Renttia gestiona tu piso en Huesca con alquiler garantizado. Cobras el día 1 sin impagos ni problemas. Gestión profesional de inmuebles y alquiler de habitaciones premium en Huesca.',
-  alternates: { canonical: 'https://renttia.es/gestion-alquiler-huesca' },
+    'Gestión de alquiler en Huesca: renta garantizada cada mes, sin impagos ni llamadas. Ponemos tu piso a punto a nuestro cargo. Pide tu valoración gratuita.',
+  alternates: { canonical: '/gestion-alquiler-huesca' },
   openGraph: {
-    title: 'Gestión Profesional de Alquiler en Huesca | Renttia',
-    url: 'https://renttia.es/gestion-alquiler-huesca',
+    title: 'Gestión de alquiler en Huesca: cobra cada mes | Renttia',
+    url: '/gestion-alquiler-huesca',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Renttia · Gestión de alquiler garantizado' }],
   },
 }
 
@@ -17,7 +18,7 @@ export default function HuescaPage() {
     <LandingPropietario
       ciudad="Huesca"
       slug="huesca"
-      h1="Gestión integral de su piso en Huesca. Renta garantizada desde el primer mes."
+      h1="Gestión de alquiler en Huesca con renta garantizada"
       heroSubtitulo="Somos tu inquilino en Huesca. Nosotros firmamos el contrato, tú cobras desde el primer mes. Sin riesgos, sin gestión."
       dolorTexto="La mayoría de propietarios en Huesca asumen estos riesgos solos sin saberlo. Hay una alternativa."
       mercadoTexto="Huesca tiene una demanda universitaria estable, trabajadores del sector sanitario y turistas de la zona pirenaica. La oferta de pisos bien gestionados es casi inexistente. Somos los primeros. Nuestros propietarios entran ahora en las mejores condiciones."

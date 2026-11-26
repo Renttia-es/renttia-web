@@ -1,123 +1,61 @@
 import type { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/site'
+import { articulos } from '@/lib/blog-articulos'
 
-const BASE = 'https://renttia.es'
+// Convierte la fecha en español de cada artículo (ej. "12 jul 2026") a Date.
+const MESES: Record<string, number> = {
+  ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5,
+  jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11,
+}
+
+function parseFecha(fecha: string): Date {
+  const [dia, mes, anio] = fecha.trim().split(/\s+/)
+  const m = MESES[(mes ?? '').toLowerCase().slice(0, 3)]
+  const d = parseInt(dia, 10)
+  const y = parseInt(anio, 10)
+  if (Number.isNaN(d) || m === undefined || Number.isNaN(y)) return new Date()
+  return new Date(Date.UTC(y, m, d))
+}
+
+const CIUDADES = [
+  'gestion-alquiler-zaragoza',
+  'gestion-alquiler-huesca',
+  'gestion-alquiler-logrono',
+  'gestion-alquiler-burgos',
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    // ── Home ──────────────────────────────────────────────────────
+    // ── Portada ───────────────────────────────────────────────────
     {
-      url: BASE,
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1.0,
     },
 
-    // ── Landings propietarios (transaccional) ─────────────────────
-    {
-      url: `${BASE}/gestion-alquiler-zaragoza`,
+    // ── Landings de ciudad (transaccional) ────────────────────────
+    ...CIUDADES.map((slug) => ({
+      url: `${SITE_URL}/${slug}`,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.9,
-    },
-    {
-      url: `${BASE}/gestion-alquiler-huesca`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE}/gestion-alquiler-burgos`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
+    })),
 
-
-    // ── Blog ─────────────────────────────────────────────────────
+    // ── Blog ──────────────────────────────────────────────────────
     {
-      url: `${BASE}/blog`,
+      url: `${SITE_URL}/blog`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.7,
     },
-    {
-      url: `${BASE}/blog/alquiler-habitaciones-zaragoza-guia-propietarios`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+
+    // ── Todos los posts publicados, con su fecha real ─────────────
+    ...articulos.map((art) => ({
+      url: `${SITE_URL}/blog/${art.slug}`,
+      lastModified: parseFecha(art.fecha),
+      changeFrequency: 'monthly' as const,
       priority: 0.6,
-    },
-    {
-      url: `${BASE}/blog/contrato-arrendamiento-uso-distinto-vivienda`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${BASE}/blog/rentabilidad-piso-compartido-vs-alquiler-tradicional`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${BASE}/blog/mercado-alquiler-zaragoza-2026`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${BASE}/blog/como-poner-piso-punto-habitaciones-premium`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${BASE}/blog/impagos-alquiler-como-evitarlos`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    // ── Artículos SEO long-tail (jul 2026) ───────────────────────────
-    {
-      url: `${BASE}/blog/trucos-para-echar-a-un-inquilino-que-no-paga`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE}/blog/se-puede-echar-a-un-inquilino-por-necesitar-el-piso`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE}/blog/nueva-ley-para-echar-inquilinos`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE}/blog/ley-de-vivienda-alquiler`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE}/blog/prorroga-contrato-alquiler`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE}/blog/piso-en-herencia-que-hacer`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${BASE}/blog/como-echar-a-un-inquiokupa`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+    })),
   ]
 }

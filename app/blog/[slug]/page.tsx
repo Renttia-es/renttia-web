@@ -1,11 +1,35 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { articulos } from '@/lib/blog-articulos'
+import { SITE_URL } from '@/lib/site'
 import BlogCTAPopup from '@/components/BlogCTAPopup'
 import CTAButton from '@/components/CTAButton'
+import Breadcrumbs from '@/components/Breadcrumbs'
 
 interface Props { params: Promise<{ slug: string }> }
+
+// Convierte la fecha en español del artículo (ej. "12 jul 2026") a ISO.
+const MESES_POST: Record<string, number> = {
+  ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5,
+  jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11,
+}
+function fechaAIso(fecha: string): string {
+  const [d, m, y] = fecha.trim().split(/\s+/)
+  const mes = MESES_POST[(m ?? '').toLowerCase().slice(0, 3)]
+  const dd = parseInt(d, 10)
+  const yy = parseInt(y, 10)
+  if (Number.isNaN(dd) || mes === undefined || Number.isNaN(yy)) return new Date().toISOString()
+  return new Date(Date.UTC(yy, mes, dd)).toISOString()
+}
+
+const CIUDADES_POST: [string, string][] = [
+  ['Zaragoza', '/gestion-alquiler-zaragoza'],
+  ['Huesca', '/gestion-alquiler-huesca'],
+  ['Logroño', '/gestion-alquiler-logrono'],
+  ['Burgos', '/gestion-alquiler-burgos'],
+]
 
 export async function generateStaticParams() {
   return articulos.map(a => ({ slug: a.slug }))
@@ -16,13 +40,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const art = articulos.find(a => a.slug === slug)
   if (!art) return {}
   return {
-    title: `${art.titulo} | Blog Renttia`,
+    title: { absolute: art.tituloSEO ?? art.titulo },
     description: art.metaDescription,
-    alternates: { canonical: `https://renttia.es/blog/${art.slug}` },
+    alternates: { canonical: `/blog/${art.slug}` },
     openGraph: {
       title: art.titulo,
       description: art.metaDescription,
-      url: `https://renttia.es/blog/${art.slug}`,
+      url: `/blog/${art.slug}`,
       images: [{ url: art.imagen }],
     },
   }
@@ -46,27 +70,24 @@ export default async function ArticuloPage({ params }: Props) {
 
   const h2s = art.contenido.filter(b => b.tipo === 'h2' && b.texto)
 
-  const articleSchema = {
+  const fechaIso = fechaAIso(art.fecha)
+  const blogPostingSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: art.titulo,
     description: art.metaDescription,
-    author: { '@type': 'Organization', name: 'Renttia' },
-    publisher: { '@type': 'Organization', name: 'Renttia', url: 'https://renttia.es' },
-    datePublished: art.fecha,
+    datePublished: fechaIso,
+    dateModified: fechaIso,
+    publisher: {
+      '@type': 'Organization',
+      name: 'Renttia',
+      url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
+    },
     image: art.imagen,
-    url: `https://renttia.es/blog/${art.slug}`,
+    mainEntityOfPage: `${SITE_URL}/blog/${art.slug}`,
+    url: `${SITE_URL}/blog/${art.slug}`,
   }
-
-  const faqSchema = art.faqs && art.faqs.length > 0 ? {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: art.faqs.map(f => ({
-      '@type': 'Question',
-      name: f.pregunta,
-      acceptedAnswer: { '@type': 'Answer', text: f.respuesta },
-    })),
-  } : null
 
   const relacionados = articulos.filter(a => a.slug !== art.slug).slice(0, 3)
 
@@ -75,10 +96,14 @@ export default async function ArticuloPage({ params }: Props) {
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <section className="bg-navy relative overflow-hidden -mt-16 z-[1]">
         <div className="absolute inset-0">
-          <img src={art.imagen} alt="" className="w-full h-full object-cover opacity-20" />
+          <Image src={art.imagen} alt="" fill sizes="100vw" className="object-cover opacity-20" />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/75 via-navy/88 to-navy" />
         </div>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-[96px] pb-12 lg:pb-16">
+          {/* Migas de pan */}
+          <div className="mb-5">
+            <Breadcrumbs items={[{ name: 'Inicio', href: '/' }, { name: 'Blog', href: '/blog' }, { name: art.titulo, href: `/blog/${art.slug}` }]} />
+          </div>
           {/* Volver — bloque propio */}
           <div className="mb-5">
             <Link href="/blog" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-sans font-semibold transition-colors">
@@ -99,25 +124,25 @@ export default async function ArticuloPage({ params }: Props) {
             {art.titulo}
           </h1>
           <div className="flex flex-wrap items-center gap-2 text-xs font-sans text-white/45">
-            <span>{art.autor}</span>
-            <span>·</span>
-            <time dateTime={art.fecha}>{art.fecha}</time>
+            <time dateTime={fechaIso.slice(0, 10)}>Publicado: {art.fecha}</time>
             <span>·</span>
             <span>{art.lectura} de lectura</span>
           </div>
         </div>
       </section>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }} />
 
       {/* ── IMAGEN DESTACADA ─────────────────────────────────────────── */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-2">
-        <div className="rounded-2xl sm:rounded-3xl overflow-hidden h-52 sm:h-72 lg:h-[380px] shadow-lg">
-          <img
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden h-52 sm:h-72 lg:h-[380px] shadow-lg">
+          <Image
             src={art.imagen}
             alt={art.titulo}
-            className="w-full h-full object-cover"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="object-cover"
           />
         </div>
       </div>
@@ -237,6 +262,22 @@ export default async function ArticuloPage({ params }: Props) {
               </div>
             )}
 
+            {/* Cierre — enlaces a las ciudades */}
+            <div className="mt-12 pt-10 border-t border-gray-100">
+              <h2 className="font-serif text-navy text-xl sm:text-2xl font-light mb-6">
+                ¿Tienes un piso en Zaragoza, Huesca, Logroño o Burgos?
+              </h2>
+              <div className="flex flex-wrap gap-3 mb-6">
+                {CIUDADES_POST.map(([nombre, href]) => (
+                  <Link key={href} href={href}
+                    className="font-sans text-sm font-semibold text-navy border border-navy/15 rounded-full px-4 py-2 hover:border-cta hover:text-cta transition-colors">
+                    {nombre}
+                  </Link>
+                ))}
+              </div>
+              <CTAButton texto="Solicitar valoración →" className="btn-cta-gold text-sm py-3 px-6" />
+            </div>
+
             {/* CTA con popup */}
             <BlogCTAPopup />
           </article>
@@ -260,8 +301,8 @@ export default async function ArticuloPage({ params }: Props) {
                     {relacionados.map(rel => (
                       <Link key={rel.slug} href={`/blog/${rel.slug}`}
                         className="group flex gap-3 items-start p-3 rounded-xl hover:bg-navy/4 transition-colors border border-transparent hover:border-navy/8">
-                        <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-navy-50">
-                          <img src={rel.imagen} alt={rel.titulo} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-navy-50">
+                          <Image src={rel.imagen} alt={rel.titulo} fill sizes="56px" className="object-cover group-hover:scale-105 transition-transform duration-300" />
                         </div>
                         <p className="font-serif text-navy text-sm font-light leading-snug group-hover:text-cta transition-colors">
                           {rel.titulo}
@@ -284,8 +325,8 @@ export default async function ArticuloPage({ params }: Props) {
               {relacionados.map(rel => (
                 <Link key={rel.slug} href={`/blog/${rel.slug}`}
                   className="group flex flex-col bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md hover:border-cta/15 transition-all duration-300">
-                  <div className="h-32 overflow-hidden bg-navy-50 shrink-0">
-                    <img src={rel.imagen} alt={rel.titulo} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="relative h-32 overflow-hidden bg-navy-50 shrink-0">
+                    <Image src={rel.imagen} alt={rel.titulo} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="p-4">
                     <span className={`inline-block text-[0.6rem] font-sans font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full mb-2 ${categoriaColor[rel.categoria] ?? 'bg-gray-100 text-gray-500'}`}>

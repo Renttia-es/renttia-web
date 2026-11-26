@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Aviso Legal | Renttia',
-  robots: { index: false, follow: false },
+  title: { absolute: 'Aviso Legal | Renttia' },
+  robots: { index: false, follow: true },
 }
 
 export default function AvisoLegalPage() {

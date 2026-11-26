@@ -3,8 +3,8 @@ import Link from 'next/link'
 import GraciasPixel from '@/components/GraciasPixel'
 
 export const metadata: Metadata = {
-  title: 'Solicitud recibida | Renttia',
-  robots: { index: false, follow: false },
+  title: { absolute: 'Solicitud recibida | Renttia' },
+  robots: { index: false, follow: true },
 }
 
 export default function GraciasPage() {

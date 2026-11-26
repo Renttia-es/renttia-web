@@ -41,13 +41,17 @@ export default function Footer() {
               className="font-sans text-sm font-semibold transition-colors block hover:underline" style={{ color: '#F5C842' }}>
               hola@renttia.es
             </a>
+            <a href="tel:+34692876136"
+              className="font-sans text-sm font-semibold transition-colors block hover:underline mt-1.5" style={{ color: '#F5C842' }}>
+              +34 692 87 61 36
+            </a>
           </div>
 
           {/* Propietarios */}
           <div className="text-left md:text-center">
-            <h3 className="font-sans text-white font-medium text-xs uppercase tracking-widest mb-4">
+            <p className="font-sans text-white font-medium text-xs uppercase tracking-widest mb-4">
               Para Propietarios
-            </h3>
+            </p>
             <ul className="space-y-2.5">
               {propietarios.map(l => (
                 <li key={l.href}>
@@ -62,9 +66,9 @@ export default function Footer() {
 
           {/* Recursos */}
           <div>
-            <h3 className="font-sans text-white font-medium text-xs uppercase tracking-widest mb-4">
+            <p className="font-sans text-white font-medium text-xs uppercase tracking-widest mb-4">
               Recursos
-            </h3>
+            </p>
             <ul className="space-y-2.5">
               {recursos.map(l => (
                 <li key={l.href}>

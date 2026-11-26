@@ -2,6 +2,9 @@ export interface Articulo {
   slug: string
   categoria: string
   titulo: string
+  // Título breve para la etiqueta <title> (SEO). Con " | Renttia" ≤ 60 caracteres.
+  // Si no se define, se usa `titulo`.
+  tituloSEO?: string
   extracto: string
   autor: string
   fecha: string
@@ -23,7 +26,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'inquiocupacion-como-evitarla-propietario',
     categoria: 'Legal y fiscal',
-    titulo: 'Inquiokupación: qué es, cómo ocurre y cómo evitarla como propietario',
+    titulo: 'Inquiokupa: qué es la inquiokupación y cómo evitarla como propietario',
+    tituloSEO: 'Inquiokupa: qué es y cómo evitar la inquiokupación | Renttia',
     extracto: 'La inquiokupación es hoy el mayor miedo de los propietarios que quieren poner su piso en alquiler. En este artículo explicamos qué es exactamente, por qué es tan difícil de revertir y qué medidas reales existen para evitarla antes de que ocurra.',
     autor: 'Equipo Renttia',
     fecha: '12 jul 2026',
@@ -62,7 +66,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'rent-to-rent-que-es-beneficios-propietario',
     categoria: 'Guías para propietarios',
-    titulo: 'Rent to Rent: qué es y por qué puede ser la mejor decisión para tu piso',
+    titulo: 'Rent to rent: qué es, si es legal y qué gana el propietario',
+    tituloSEO: 'Rent to rent: qué es, si es legal y opiniones | Renttia',
     extracto: 'El modelo Rent to Rent está cambiando la forma en que los propietarios alquilan sus inmuebles en España. En esta guía explicamos en qué consiste, cómo funciona exactamente y por qué cada vez más propietarios en Zaragoza y Huesca eligen esta alternativa.',
     autor: 'Equipo Renttia',
     fecha: '5 jul 2026',
@@ -102,7 +107,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'impagos-alquiler-coste-real-propietario',
     categoria: 'Legal y fiscal',
-    titulo: 'Impagos en el alquiler: el coste real que muy pocos propietarios calculan',
+    titulo: 'Impago del alquiler: el coste real que pocos propietarios calculan',
+    tituloSEO: 'Impago del alquiler: cuánto te cuesta de verdad | Renttia',
     extracto: 'Cuando un inquilino deja de pagar, el coste para el propietario va mucho más allá de los meses sin cobrar. Honorarios legales, gastos de comunidad, suministros y el tiempo perdido se acumulan hasta cifras que sorprenden. Analizamos el impacto real.',
     autor: 'Equipo Renttia',
     fecha: '28 jun 2026',
@@ -142,7 +148,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'contrato-arrendamiento-uso-distinto-vivienda-propietarios',
     categoria: 'Legal y fiscal',
-    titulo: 'Contrato de arrendamiento de uso distinto a vivienda: la protección que no sabías que necesitabas',
+    titulo: 'Contrato de arrendamiento de uso distinto de vivienda: guía para propietarios',
+    tituloSEO: 'Contrato de arrendamiento de uso distinto de vivienda',
     extracto: 'El contrato de arrendamiento de uso distinto a vivienda es la figura jurídica que utilizan los operadores de coliving y Rent to Rent en España. Explicamos qué lo diferencia del contrato residencial tradicional y qué ventajas reales ofrece al propietario.',
     autor: 'Equipo Renttia',
     fecha: '20 jun 2026',
@@ -184,7 +191,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'trucos-para-echar-a-un-inquilino-que-no-paga',
     categoria: 'Legal y fiscal',
-    titulo: 'Trucos para echar a un inquilino que no paga: pasos legales y estrategias reales',
+    titulo: 'Qué hacer si el inquilino no paga: pasos legales para recuperar tu piso',
+    tituloSEO: 'Qué hacer si el inquilino no paga: pasos legales | Renttia',
     extracto: 'Cuando un inquilino deja de pagar, la mayoría de propietarios no sabe por dónde empezar. En este artículo explicamos los pasos legales reales, qué funciona, qué no, y cómo acortar al máximo el tiempo hasta recuperar tu vivienda.',
     autor: 'Equipo Renttia',
     fecha: '18 jul 2026',
@@ -250,7 +258,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'se-puede-echar-a-un-inquilino-por-necesitar-el-piso',
     categoria: 'Legal y fiscal',
-    titulo: '¿Se puede echar a un inquilino por necesitar el piso? La causa de necesidad en la LAU',
+    titulo: '¿Puedo echar a un inquilino si necesito el piso? La causa de necesidad',
+    tituloSEO: '¿Puedo echar al inquilino si necesito el piso? | Renttia',
     extracto: 'Sí, la ley permite recuperar tu vivienda alquilada si la necesitas para ti o un familiar. Pero tiene condiciones, plazos y consecuencias si no se cumplen. Te explicamos todo lo que necesitas saber sobre la causa de necesidad en la Ley de Arrendamientos Urbanos.',
     autor: 'Equipo Renttia',
     fecha: '17 jul 2026',
@@ -304,7 +313,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'nueva-ley-para-echar-inquilinos',
     categoria: 'Legal y fiscal',
-    titulo: 'Nueva ley para echar inquilinos: qué ha cambiado y qué sigue igual en 2026',
+    titulo: 'Nueva ley de alquiler 2026: qué cambia para el propietario',
+    tituloSEO: 'Nueva ley de alquiler 2026: qué cambia para ti | Renttia',
     extracto: 'La Ley de Vivienda de 2023 generó mucha incertidumbre entre los propietarios sobre sus derechos para recuperar la vivienda. En este artículo analizamos qué cambió realmente respecto al desahucio, qué sigue igual y cómo afecta al propietario medio en ciudades como Zaragoza o Huesca.',
     autor: 'Equipo Renttia',
     fecha: '16 jul 2026',
@@ -361,7 +371,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'ley-de-vivienda-alquiler',
     categoria: 'Legal y fiscal',
-    titulo: 'Ley de Vivienda y alquiler: todo lo que debe saber el propietario en 2026',
+    titulo: 'Ley de Vivienda y alquiler: lo que debe saber el propietario en 2026',
+    tituloSEO: 'Ley de Vivienda y alquiler: guía para propietarios | Renttia',
     extracto: 'La Ley 12/2023 de Vivienda cambió las reglas del alquiler en España. Zonas tensionadas, límites a la renta, grandes tenedores, nuevos plazos y obligaciones para los propietarios. Explicamos todo de forma clara para que puedas tomar decisiones informadas.',
     autor: 'Equipo Renttia',
     fecha: '15 jul 2026',
@@ -414,7 +425,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'prorroga-contrato-alquiler',
     categoria: 'Legal y fiscal',
-    titulo: 'Prórroga del contrato de alquiler: cuándo aplica, cómo evitarla y qué dice la ley',
+    titulo: 'Prórroga del contrato de alquiler: cuándo aplica y cómo evitarla',
+    tituloSEO: 'Prórroga del contrato de alquiler: plazos y cómo evitarla',
     extracto: 'La prórroga automática del contrato de alquiler es uno de los puntos que más confusión genera entre propietarios. ¿Cuántos años debe quedar el inquilino si no quiere irse? ¿Cuándo puedo yo poner fin al contrato? ¿Qué pasa si no digo nada? Lo explicamos todo.',
     autor: 'Equipo Renttia',
     fecha: '14 jul 2026',
@@ -466,7 +478,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'piso-en-herencia-que-hacer',
     categoria: 'Gestión inmobiliaria',
-    titulo: 'Piso en herencia: qué hacer, opciones reales y cómo sacarle rentabilidad',
+    titulo: 'Piso en herencia: qué hacer y cómo sacarle rentabilidad',
+    tituloSEO: 'Piso en herencia: qué hacer, impuestos y opciones | Renttia',
     extracto: 'Heredar un piso puede ser una oportunidad o una carga, dependiendo de cómo se gestione. Impuestos, decisiones sobre qué hacer con él, opciones para rentabilizarlo y errores frecuentes que conviene evitar. Guía práctica para herederos de inmuebles en 2026.',
     autor: 'Equipo Renttia',
     fecha: '13 jul 2026',
@@ -531,7 +544,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'como-echar-a-un-inquiokupa',
     categoria: 'Legal y fiscal',
-    titulo: 'Cómo echar a un inquiokupa: proceso legal, plazos reales y errores que debes evitar',
+    titulo: 'Cómo echar a un inquiokupa: proceso legal, plazos y errores',
+    tituloSEO: 'Cómo echar a un inquiokupa: proceso y plazos | Renttia',
     extracto: 'El inquiokupa es el inquilino que entró legalmente pero dejó de pagar y no se va. Es una de las situaciones más complicadas del alquiler en España. Aquí tienes el proceso completo, los plazos reales y lo que NO debes hacer bajo ningún concepto.',
     autor: 'Equipo Renttia',
     fecha: '12 jul 2026',
@@ -605,7 +619,8 @@ export const articulos: Articulo[] = [
   {
     slug: 'como-alquilar-piso-sin-preocupaciones-2026',
     categoria: 'Guías para propietarios',
-    titulo: 'Cómo alquilar tu piso sin preocupaciones en 2026: guía práctica para propietarios',
+    titulo: 'Quiero alquilar mi piso: qué hacer paso a paso en 2026',
+    tituloSEO: 'Quiero alquilar mi piso: qué hacer paso a paso | Renttia',
     extracto: 'Alquilar una vivienda en España en 2026 implica más incertidumbre que nunca para los propietarios. En esta guía repasamos las opciones disponibles, sus ventajas e inconvenientes, y los pasos concretos para poner el piso en alquiler de forma segura.',
     autor: 'Equipo Renttia',
     fecha: '10 jun 2026',

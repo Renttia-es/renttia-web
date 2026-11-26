@@ -1,5 +1,7 @@
+import Image from 'next/image'
 import ContactForm from './ContactForm'
 import StickyCtaBar from './StickyCtaBar'
+import Breadcrumbs from './Breadcrumbs'
 
 interface LandingPropietarioProps {
   ciudad: string
@@ -50,6 +52,20 @@ function getFaqs() {
       respuesta: 'Al terminar el periodo acordado, te devolvemos las llaves con el piso en el mismo estado —o mejor— en el que nos lo entregaste, completamente limpio y listo.',
     },
   ]
+}
+
+// Comparativa cualitativa (sin cifras): alquiler tradicional vs seguro de impago vs Renttia.
+const comparativa = {
+  columnas: ['Alquiler tradicional', 'Seguro de impago', 'Renttia'],
+  filas: [
+    { criterio: 'Quién te paga la renta', tradicional: 'El inquilino, cuando puede y quiere', seguro: 'El inquilino; la aseguradora solo tras meses de impago y trámites', renttia: 'Renttia, como empresa, cada mes' },
+    { criterio: 'Riesgo de impago', tradicional: 'Lo asumes tú', seguro: 'Cubierto en parte y con un límite de meses', renttia: 'Lo asumimos nosotros por completo' },
+    { criterio: 'Inquiokupación', tradicional: 'Posible y difícil de resolver', seguro: 'No la evita; solo cubre rentas hasta cierto punto', renttia: 'Imposible: tenemos acceso permanente a la vivienda' },
+    { criterio: 'Gestión de inquilinos y averías', tradicional: 'Tuya o de una inmobiliaria con comisión', seguro: 'Tuya', renttia: 'Nuestra: tú no recibes llamadas' },
+    { criterio: 'Puesta a punto del piso', tradicional: 'A tu cargo', seguro: 'A tu cargo', renttia: 'A nuestro cargo, antes de entrar' },
+    { criterio: 'Requisitos al inquilino (nóminas, avales)', tradicional: 'Los valoras tú', seguro: 'Scoring estricto; muchos inquilinos no lo pasan', renttia: 'Ninguno para ti: el contrato es con nosotros' },
+    { criterio: 'Comisiones para el propietario', tradicional: 'Según la inmobiliaria', seguro: 'Prima anual del seguro', renttia: 'Ninguna: cobras la renta íntegra' },
+  ],
 }
 
 const dolorPoints = [
@@ -161,15 +177,21 @@ export default function LandingPropietario({
       {/* ── 1. HERO — navy con foto ────────────────────────────────── */}
       <section className="relative z-[1] overflow-hidden min-h-[88vh] sm:min-h-[82vh] flex items-center -mt-16">
         <div className="absolute inset-0">
-          <img
+          <Image
             src={heroImagen}
             alt={`Gestión de alquiler en ${ciudad}`}
-            className="w-full h-full object-cover brightness-75"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover brightness-75"
           />
           <div className="absolute inset-0 bg-navy/70" />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-transparent to-navy/50" />
         </div>
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-10 sm:pt-24 sm:pb-16 lg:pt-32 lg:pb-20 w-full">
+          <div className="mb-6">
+            <Breadcrumbs items={[{ name: 'Inicio', href: '/' }, { name: `Gestión de alquiler en ${ciudad}`, href: `/gestion-alquiler-${slug}` }]} />
+          </div>
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             {/* Copy */}
             <div>
@@ -267,10 +289,12 @@ export default function LandingPropietario({
       {/* ── 3. SOLUCIÓN — navy con foto ───────────────────────────── */}
       <section className="py-14 lg:py-24 bg-navy relative overflow-hidden">
         <div className="absolute inset-0">
-          <img
+          <Image
             src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1400&q=80"
             alt=""
-            className="w-full h-full object-cover opacity-[0.08]"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-[0.08]"
           />
           <div className="absolute inset-0 bg-navy/90" />
         </div>
@@ -340,13 +364,57 @@ export default function LandingPropietario({
         </div>
       </section>
 
+      {/* ── 4b. COMPARATIVA — Renttia frente a otras opciones ───────── */}
+      <section className="py-14 lg:py-24 bg-cream">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10 lg:mb-12">
+            <span className="section-label">Comparativa</span>
+            <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
+              Renttia frente a otras opciones en {ciudad}
+            </h2>
+            <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed">
+              El alquiler tradicional te deja todo el riesgo a ti y un seguro de impago te cubre tarde y con condiciones. Con Renttia, el contrato es con nosotros y la renta llega cada mes.
+            </p>
+          </div>
+          <div className="overflow-x-auto rounded-[1.5rem] border border-navy/10 bg-white shadow-[0_8px_32px_rgba(18,52,98,0.08)]">
+            <table className="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-navy/10">
+                  <th className="font-sans text-xs font-bold uppercase tracking-widest text-navy/50 p-4 sm:p-5">Qué comparar</th>
+                  {comparativa.columnas.map((col, i) => (
+                    <th key={col} className={`font-serif text-base sm:text-lg font-normal p-4 sm:p-5 ${i === 2 ? 'text-navy bg-cta-light/40' : 'text-navy/70'}`}>
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {comparativa.filas.map((f, i) => (
+                  <tr key={f.criterio} className={i % 2 === 1 ? 'bg-navy-50/40' : ''}>
+                    <th scope="row" className="font-sans text-sm font-semibold text-navy p-4 sm:p-5 align-top">{f.criterio}</th>
+                    <td className="font-sans text-sm text-gray-500 leading-relaxed p-4 sm:p-5 align-top">{f.tradicional}</td>
+                    <td className="font-sans text-sm text-gray-500 leading-relaxed p-4 sm:p-5 align-top">{f.seguro}</td>
+                    <td className="font-sans text-sm text-navy font-medium leading-relaxed p-4 sm:p-5 align-top bg-cta-light/40">{f.renttia}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-8">
+            <a href="#contacto" className="btn-cta text-sm">Consulta si tu piso encaja →</a>
+          </div>
+        </div>
+      </section>
+
       {/* ── 5. FAQs — navy con foto ───────────────────────────────── */}
       <section className="py-14 lg:py-24 bg-navy relative overflow-hidden">
         <div className="absolute inset-0">
-          <img
+          <Image
             src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1400&q=80"
             alt=""
-            className="w-full h-full object-cover opacity-[0.06]"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-[0.06]"
           />
           <div className="absolute inset-0 bg-navy/92" />
         </div>
