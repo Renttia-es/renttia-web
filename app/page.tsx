@@ -128,7 +128,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
 
       {/* ═══ HERO — pantalla completa con foto de fondo ═══ */}
-      <section className="relative z-[1] -mt-16 min-h-[92vh] flex items-center overflow-hidden bg-navy">
+      <section className="relative z-[1] -mt-16 min-h-[100svh] lg:min-h-[92vh] flex flex-col justify-end lg:justify-center overflow-hidden bg-navy">
         {/* Foto de fondo con zoom al scroll */}
         <Image
           src="/hab-1.jpg"
@@ -142,7 +142,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-navy/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/25 to-navy/50" />
 
-        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 lg:pt-28">
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-8 lg:pt-28 lg:pb-16">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-sans text-xs sm:text-sm font-medium text-white/90 fade-in backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#F5C842' }} />
@@ -158,7 +158,7 @@ export default function HomePage() {
               <CTAButton texto="Solicitar valoración gratuita" className="btn-cta-gold w-full sm:w-auto" />
               <Link href="/#como-funciona" className="btn-outline-white w-full sm:w-auto">Ver cómo funciona</Link>
             </div>
-            <dl className="mt-12 grid grid-cols-3 gap-3 max-w-xl fade-up fade-up-delay-3">
+            <dl className="mt-8 lg:mt-12 grid grid-cols-3 gap-2 sm:gap-3 max-w-xl fade-up fade-up-delay-3">
               {[
                 { k: 'Impagos en 1 año', v: '0 €', gold: false },
                 { k: 'Ocupación media', v: '93%', gold: true },
@@ -173,8 +173,8 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Pista de scroll */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 fade-in">
+        {/* Pista de scroll: en el flujo en móvil, para no tapar las cifras */}
+        <div className="relative z-[2] mt-8 mb-6 lg:mb-0 flex flex-col items-center gap-2 fade-in lg:absolute lg:bottom-6 lg:left-1/2 lg:-translate-x-1/2 lg:mt-0">
           <span className="font-sans text-[0.7rem] tracking-widest uppercase text-white/60">Descubre más</span>
           <span className="w-5 h-8 rounded-full border border-white/30 flex items-start justify-center p-1">
             <span className="w-1 h-2 rounded-full bg-white/70 animate-bounce" />
@@ -183,12 +183,12 @@ export default function HomePage() {
       </section>
 
       {/* ═══ MÓDULO DINÁMICO — Tu renta, cada día 1 ═══ */}
-      <section className="fade-edges-navy py-24 sm:py-28">
+      <section className="fade-edges-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-16 items-center">
           <Reveal>
             <span className="section-label">Renta garantizada</span>
             <h2 className="font-serif text-navy text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance]">
-              Tu renta entra el día 1. <span className="serif-italic">Cada mes.</span>
+              Cobra cada mes sin impagos, sin llamadas y sin papeleo
             </h2>
             <p className="font-sans text-slate-700 text-lg leading-relaxed mt-5 max-w-xl">
               Tu contrato es con Renttia, no con un particular. Te pagamos puntualmente, esté el piso lleno o vacío, y el riesgo de impago lo asumimos nosotros.
@@ -254,8 +254,8 @@ export default function HomePage() {
           className="object-cover parallax-img"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/60 to-navy/30" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[148px] bg-gradient-to-b from-navy to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[148px] bg-gradient-to-t from-navy to-transparent" />
         <Reveal className="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="section-label" style={{ color: '#F5C842' }}>Cero preocupaciones</span>
@@ -270,16 +270,16 @@ export default function HomePage() {
       </section>
 
       {/* ═══ BENTO — Más que gestión ═══ */}
-      <section className="fade-edges-navy py-24 sm:py-28">
+      <section className="fade-edges-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl mb-10 lg:mb-14">
             <span className="section-label">Por qué Renttia</span>
             <h2 className="font-serif text-navy text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance] mt-1">
-              Más que gestión, una inversión tranquila
+              Qué incluye la gestión integral de tu piso
             </h2>
           </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-[minmax(0,1fr)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* Celda foto grande */}
             <Reveal className="sm:col-span-2 lg:row-span-2 rounded-3xl overflow-hidden">
               <div className="group relative h-full min-h-[300px] lg:min-h-[420px] overflow-hidden rounded-3xl">
@@ -294,7 +294,7 @@ export default function HomePage() {
 
             {/* 0 € impagos */}
             <Reveal delay={60}>
-              <div className="h-full rounded-3xl bg-navy p-6 sm:p-8 flex flex-col justify-between min-h-[200px]" style={{ backgroundImage: 'radial-gradient(ellipse at 100% 0%, rgba(245,200,66,0.18), transparent 60%)' }}>
+              <div className="rounded-3xl bg-navy p-6 sm:p-8 flex flex-col gap-4 lg:h-full lg:min-h-[200px] lg:justify-between" style={{ backgroundImage: 'radial-gradient(ellipse at 100% 0%, rgba(245,200,66,0.18), transparent 60%)' }}>
                 <p className="font-sans text-sm font-medium text-white/70">Impagos en 1 año</p>
                 <p className="font-serif text-white text-5xl sm:text-6xl font-semibold leading-none">0 €</p>
                 <p className="font-sans text-white/80 text-sm">El riesgo lo asumimos nosotros, no tú.</p>
@@ -303,7 +303,7 @@ export default function HomePage() {
 
             {/* 93% ocupación */}
             <Reveal delay={120}>
-              <div className="h-full rounded-3xl border border-navy/10 bg-cream p-6 sm:p-8 flex flex-col justify-between min-h-[200px]">
+              <div className="rounded-3xl border border-navy/10 bg-cream p-6 sm:p-8 flex flex-col gap-4 lg:h-full lg:min-h-[200px] lg:justify-between">
                 <p className="font-sans text-sm font-medium text-slate-500">Ocupación media</p>
                 <CountUp end={93} suffix="%" className="font-serif text-5xl sm:text-6xl font-semibold leading-none" style={{ color: '#B8860B' }} />
                 <p className="font-sans text-slate-600 text-sm">Nuestros pisos se alquilan y se mantienen llenos.</p>
@@ -314,7 +314,7 @@ export default function HomePage() {
             <Reveal delay={60} className="sm:col-span-2 lg:col-span-1">
               <div className="h-full rounded-3xl border border-navy/10 bg-white p-6 sm:p-8 shadow-[0_8px_32px_rgba(18,52,98,0.06)] min-h-[200px]">
                 <p className="font-sans text-sm font-medium text-slate-500">Dónde operamos</p>
-                <h3 className="font-serif text-navy text-xl font-semibold mt-1">En tu ciudad, de tú a tú</h3>
+                <h2 className="font-serif text-navy text-xl font-semibold mt-1">Gestionamos alquileres en Zaragoza, Huesca, Logroño y Burgos</h2>
                 <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
                   {ciudadesPropietarios.map(c => (
                     <li key={c.slug}>
@@ -343,11 +343,11 @@ export default function HomePage() {
       <ScrollyFunciona />
 
       {/* ═══ PUESTA A PUNTO — galería ═══ */}
-      <section className="fade-edges-navy py-24 sm:py-28">
+      <section className="fade-edges-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="grid lg:grid-cols-[1.1fr_0.9fr] gap-6 lg:gap-16 items-end mb-10">
             <h2 className="font-serif text-navy text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance]">
-              Así queda tu piso cuando Renttia lo pone a punto
+              Así queda tu piso cuando lo ponemos a punto
             </h2>
             <p className="font-sans text-slate-700 text-base sm:text-lg leading-relaxed">
               Equipamos y amueblamos cada habitación antes de entrar: cama, escritorio, armario, WIFI y suministros a nuestro cargo. Pintamos y decoramos según las tendencias actuales, sin coste para ti.
@@ -372,7 +372,7 @@ export default function HomePage() {
           <Reveal className="max-w-3xl mb-10 lg:mb-12">
             <span className="section-label" style={{ color: '#F5C842' }}>Comparativa</span>
             <h2 className="font-serif text-white text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance] mt-1">
-              Más que gestión, resultados
+              Renttia frente al alquiler tradicional y al seguro de impago
             </h2>
             <p className="font-sans text-white/80 text-lg leading-relaxed mt-5">
               Un seguro de impago te cubre tarde y con condiciones; el alquiler tradicional te deja todo el riesgo a ti. Con Renttia, el contrato es con nosotros y la renta llega cada mes.
@@ -408,7 +408,7 @@ export default function HomePage() {
       <ReviewsTicker />
 
       {/* ═══ FAQ ═══ */}
-      <section className="fade-bottom-navy py-20 pb-24 sm:py-28">
+      <section className="fade-bottom-navy pt-16 sm:pt-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="mb-10 sm:mb-12">
             <span className="section-label">Preguntas frecuentes</span>
@@ -427,6 +427,11 @@ export default function HomePage() {
                 </summary>
                 <p className="font-sans text-slate-700 text-base leading-relaxed pb-5 pr-6">
                   {faq.respuesta}
+                  {i === 0 && (
+                    <>
+                      {' '}Explicamos <Link href="/blog/rent-to-rent-que-es-beneficios-propietario" className="underline underline-offset-4">qué es el rent to rent</Link>.
+                    </>
+                  )}
                 </p>
               </details>
             ))}

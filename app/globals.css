@@ -234,24 +234,39 @@
 }
 
 /* ── Difuminado entre secciones ──────────────────────────────── */
-/* Las secciones claras funden sus bordes hacia el navy (#123462) para
-   que la unión con las secciones oscuras sea un degradado suave y no un
-   corte duro azul/crema. La zona de fundido (96px) queda dentro del
-   padding de la sección, así que no pisa el contenido. */
+/* El navy se disuelve en transparente sobre el crema. Así no hay un
+   corte ni una banda de un solo tono. La altura es la misma en móvil
+   y en escritorio, y el padding de la clase deja el texto fuera. */
+.fade-edges-navy,
+.fade-top-navy,
+.fade-bottom-navy {
+  --fade: 148px;
+  background-color: #fafaf7;
+  margin-block: -1px;
+}
 .fade-edges-navy {
-  background: linear-gradient(
-    180deg,
-    #123462 0,
-    #FAFAF7 84px,
-    #FAFAF7 calc(100% - 84px),
-    #123462 100%
-  );
+  background-image:
+    linear-gradient(to bottom, #123462 0%, rgba(18, 52, 98, 0) 100%),
+    linear-gradient(to top, #123462 0%, rgba(18, 52, 98, 0) 100%);
+  background-size: 100% var(--fade), 100% var(--fade);
+  background-position: center top, center bottom;
+  background-repeat: no-repeat;
+  padding-top: calc(var(--fade) + 1.25rem);
+  padding-bottom: calc(var(--fade) + 1.25rem);
 }
 .fade-top-navy {
-  background: linear-gradient(180deg, #123462 0, #FAFAF7 84px, #FAFAF7 100%);
+  background-image: linear-gradient(to bottom, #123462 0%, rgba(18, 52, 98, 0) 100%);
+  background-size: 100% var(--fade);
+  background-position: center top;
+  background-repeat: no-repeat;
+  padding-top: calc(var(--fade) + 0.5rem);
 }
 .fade-bottom-navy {
-  background: linear-gradient(180deg, #FAFAF7 0, #FAFAF7 calc(100% - 84px), #123462 100%);
+  background-image: linear-gradient(to top, #123462 0%, rgba(18, 52, 98, 0) 100%);
+  background-size: 100% var(--fade);
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  padding-bottom: calc(var(--fade) + 1.25rem);
 }
 
 /* ── Keyframes de entrada ────────────────────────────────────── */

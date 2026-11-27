@@ -95,8 +95,6 @@ export default function BlogPage() {
                 {destacado.extracto}
               </p>
               <div className="flex items-center gap-4 text-xs font-sans text-gray-300">
-                <span>{destacado.autor}</span>
-                <span>·</span>
                 <span>{destacado.fecha}</span>
                 <span>·</span>
                 <span>{destacado.lectura} lectura</span>

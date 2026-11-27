@@ -110,7 +110,7 @@ export default function ScrollyFunciona() {
           <div className="pt-20 lg:pt-28 pb-8 lg:pb-10">
             <span className="section-label" style={{ color: '#F5C842' }}>Cómo funciona</span>
             <h2 className="font-serif text-white text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance] mt-1">
-              Un recorrido sin preocupaciones, de principio a fin
+              Cómo funciona la gestión de tu alquiler con Renttia
             </h2>
           </div>
           {pasos.map((p, i) => (

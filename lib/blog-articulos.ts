@@ -33,7 +33,10 @@ export const articulos: Articulo[] = [
     fecha: '12 jul 2026',
     lectura: '9 min',
     imagen: 'https://images.unsplash.com/photo-1560440021-33f9b867899d?w=800&q=80',
-    metaDescription: 'Qué es la inquiokupación, cómo ocurre y cómo protegerse como propietario. Descubre las medidas preventivas reales para evitar que ocupen tu piso en alquiler.',
+    metaDescription: 'Qué es un inquiokupa, cómo empieza una inquiokupación y qué medidas reales protegen al propietario antes de que ocurra. Guía actualizada a 2026.',
+    enlaces: [
+      { texto: 'cómo echar a un inquiokupa', href: '/blog/como-echar-a-un-inquiokupa' },
+    ],
     contenido: [
       { tipo: 'p', texto: 'En los últimos años, el término "inquiokupación" ha entrado con fuerza en el vocabulario de cualquier propietario que se plantea poner su vivienda en alquiler. Y con razón: se trata de una de las situaciones legales más complejas, costosas y emocionalmente agotadoras a las que puede enfrentarse alguien que simplemente quiere obtener una renta mensual de su inmueble.' },
       { tipo: 'h2', texto: '¿Qué es exactamente la inquiokupación?' },
@@ -73,7 +76,10 @@ export const articulos: Articulo[] = [
     fecha: '5 jul 2026',
     lectura: '8 min',
     imagen: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80',
-    metaDescription: 'Qué es el modelo Rent to Rent, cómo funciona y por qué beneficia a los propietarios que quieren cobrar su alquiler sin complicaciones. Guía completa 2026.',
+    metaDescription: 'Rent to rent explicado para propietarios: cómo funciona, qué dice la ley en España, riesgos reales y cómo elegir una empresa de confianza para tu piso.',
+    enlaces: [
+      { texto: 'contrato de arrendamiento de uso distinto de vivienda', href: '/blog/contrato-arrendamiento-uso-distinto-vivienda-propietarios' },
+    ],
     contenido: [
       { tipo: 'p', texto: 'El modelo Rent to Rent (RTR) lleva años funcionando con éxito en el Reino Unido y otros países europeos. En España ha ido ganando terreno en los últimos años y está transformando la manera en que muchos propietarios gestionan —o más bien, dejan de gestionar— sus inmuebles.' },
       { tipo: 'h2', texto: '¿Qué significa exactamente Rent to Rent?' },
@@ -114,7 +120,10 @@ export const articulos: Articulo[] = [
     fecha: '28 jun 2026',
     lectura: '7 min',
     imagen: 'https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=800&q=80',
-    metaDescription: 'Cuánto cuesta realmente un impago de alquiler: meses sin cobrar, honorarios legales, gastos fijos y el coste emocional. Análisis completo para propietarios.',
+    metaDescription: 'Un impago de alquiler cuesta mucho más que las rentas perdidas: abogados, gastos fijos y meses de piso parado. Calcula tu riesgo real como propietario.',
+    enlaces: [
+      { texto: 'qué hacer si el inquilino no paga', href: '/blog/trucos-para-echar-a-un-inquilino-que-no-paga' },
+    ],
     contenido: [
       { tipo: 'p', texto: 'El primer mes sin cobrar siempre sorprende. El propietario piensa que será algo puntual, que el inquilino pondrá al día la deuda en pocos días. Pero cuando empieza el proceso de impago, la espiral de costes puede volverse imparable. Este artículo analiza, con números reales, cuánto puede llegar a costar un impago de alquiler en España.' },
       { tipo: 'h2', texto: 'La primera capa de pérdidas: las rentas sin cobrar' },
@@ -155,7 +164,11 @@ export const articulos: Articulo[] = [
     fecha: '20 jun 2026',
     lectura: '6 min',
     imagen: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80',
-    metaDescription: 'Qué es el contrato de arrendamiento de uso distinto a vivienda, en qué se diferencia del contrato residencial y por qué protege mejor al propietario que alquila a una empresa.',
+    metaDescription: 'Qué es el contrato de uso distinto de vivienda, en qué se diferencia del de vivienda habitual y por qué protege al propietario que alquila a una empresa.',
+    enlaces: [
+      { texto: 'prórroga del contrato de alquiler', href: '/blog/prorroga-contrato-alquiler' },
+      { texto: 'rent to rent', href: '/blog/rent-to-rent-que-es-beneficios-propietario' },
+    ],
     contenido: [
       { tipo: 'p', texto: 'Cuando un propietario firma un contrato de alquiler estándar con un particular, está sujeto a las limitaciones y plazos que establece la Ley de Arrendamientos Urbanos para los contratos de uso de vivienda. Sin embargo, existe otra figura contractual, completamente legal y cada vez más utilizada, que ofrece condiciones más favorables para el propietario: el contrato de arrendamiento de uso distinto a vivienda.' },
       { tipo: 'h2', texto: '¿Qué dice la ley?' },
@@ -198,7 +211,7 @@ export const articulos: Articulo[] = [
     fecha: '18 jul 2026',
     lectura: '10 min',
     imagen: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80',
-    metaDescription: 'Trucos legales para echar a un inquilino que no paga: burofax, acuerdo extrajudicial, proceso de desahucio y cómo acelerar los plazos. Guía completa 2026.',
+    metaDescription: 'Tu inquilino no paga: qué hacer primero, cómo enviar el burofax, cuándo negociar y cómo funciona el desahucio por impago. Pasos claros para propietarios.',
     contenido: [
       { tipo: 'p', texto: 'Cada año, miles de propietarios en España se enfrentan a la misma situación: el inquilino deja de pagar y no se va. El proceso puede durar meses o incluso años si no se gestiona bien desde el primer momento. Aquí tienes los pasos reales, en orden, para actuar de forma efectiva.' },
       { tipo: 'toc' },
@@ -249,10 +262,7 @@ export const articulos: Articulo[] = [
       { pregunta: '¿Qué pasa si el inquilino paga solo parte de la deuda?', respuesta: 'Si paga parte, el desahucio puede continuar si sigue debiendo. Documenta cualquier pago parcial y deja claro por escrito que no implica renuncia al resto de la deuda.' },
     ],
     enlaces: [
-      { texto: 'Cómo echar a un inquiokupa: proceso completo y plazos reales', href: '/blog/como-echar-a-un-inquiokupa' },
-      { texto: 'Nueva ley para echar inquilinos: qué ha cambiado en 2026', href: '/blog/nueva-ley-para-echar-inquilinos' },
-      { texto: 'Impagos en el alquiler: el coste real que nadie te cuenta', href: '/blog/impagos-alquiler-coste-real-propietario' },
-      { texto: 'Inquiokupación: qué es y cómo evitarla como propietario', href: '/blog/inquiocupacion-como-evitarla-propietario' },
+      { texto: 'impago del alquiler', href: '/blog/impagos-alquiler-coste-real-propietario' },
     ],
   },
   {
@@ -265,7 +275,7 @@ export const articulos: Articulo[] = [
     fecha: '17 jul 2026',
     lectura: '8 min',
     imagen: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80',
-    metaDescription: '¿Se puede echar a un inquilino por necesitar el piso? Sí, con la causa de necesidad del artículo 9.3 LAU. Requisitos, plazos, preaviso y consecuencias. Guía 2026.',
+    metaDescription: '¿Puedo echar a un inquilino si necesito el piso? Sí, si el contrato lo prevé y avisas a tiempo: requisitos del art. 9.3 LAU, preaviso y plazos.',
     contenido: [
       { tipo: 'p', texto: 'Una de las preguntas más frecuentes entre los propietarios que tienen un piso alquilado es si pueden recuperarlo cuando lo necesitan para uso propio o de un familiar. La respuesta es sí, pero con condiciones muy específicas que conviene conocer bien antes de actuar.' },
       { tipo: 'toc' },
@@ -305,9 +315,8 @@ export const articulos: Articulo[] = [
       { pregunta: '¿Tengo que devolver la fianza si uso la causa de necesidad?', respuesta: 'Sí. Al finalizar el contrato, tienes la obligación de devolver la fianza en el plazo legal (generalmente 1 mes desde la entrega de llaves) salvo que haya desperfectos imputables al inquilino.' },
     ],
     enlaces: [
-      { texto: 'Prórroga del contrato de alquiler: plazos y cómo evitarla', href: '/blog/prorroga-contrato-alquiler' },
-      { texto: 'Nueva ley para echar inquilinos: qué cambió en 2026', href: '/blog/nueva-ley-para-echar-inquilinos' },
-      { texto: 'Trucos para echar a un inquilino que no paga', href: '/blog/trucos-para-echar-a-un-inquilino-que-no-paga' },
+      { texto: 'prórroga del contrato de alquiler', href: '/blog/prorroga-contrato-alquiler' },
+      { texto: 'contrato de arrendamiento de uso distinto de vivienda', href: '/blog/contrato-arrendamiento-uso-distinto-vivienda-propietarios' },
     ],
   },
   {
@@ -320,7 +329,7 @@ export const articulos: Articulo[] = [
     fecha: '16 jul 2026',
     lectura: '9 min',
     imagen: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80',
-    metaDescription: 'Nueva ley para echar inquilinos en 2026: qué cambió con la Ley de Vivienda 2023, plazos de desahucio, suspensiones por vulnerabilidad y derechos del propietario.',
+    metaDescription: 'Nueva ley de alquiler: qué ha cambiado desde la Ley de Vivienda en desahucios y vulnerabilidad, y qué sigue igual para el propietario en 2026.',
     contenido: [
       { tipo: 'p', texto: 'Desde la aprobación de la Ley 12/2023 de Vivienda, muchos propietarios tienen la sensación de que sus derechos se han reducido drásticamente. Algunos afirman que "ya no se puede echar a un inquilino". La realidad es más matizada: hay cambios importantes, pero el derecho del propietario a recuperar su vivienda sigue existiendo.' },
       { tipo: 'toc' },
@@ -362,10 +371,7 @@ export const articulos: Articulo[] = [
       { pregunta: '¿Puedo alquilar a una empresa para evitar la nueva ley?', respuesta: 'Sí. El contrato de arrendamiento de uso distinto a vivienda (con una empresa como arrendataria) no está sujeto a la LAU residencial ni a las restricciones de la Ley de Vivienda 2023.' },
     ],
     enlaces: [
-      { texto: 'Ley de Vivienda y alquiler: guía completa para propietarios', href: '/blog/ley-de-vivienda-alquiler' },
-      { texto: 'Prórroga del contrato de alquiler: cuándo aplica y cómo evitarla', href: '/blog/prorroga-contrato-alquiler' },
-      { texto: 'Trucos para echar a un inquilino que no paga', href: '/blog/trucos-para-echar-a-un-inquilino-que-no-paga' },
-      { texto: 'Contrato de arrendamiento de uso distinto a vivienda: la protección que no sabías que necesitabas', href: '/blog/contrato-arrendamiento-uso-distinto-vivienda-propietarios' },
+      { texto: 'ley de vivienda y alquiler', href: '/blog/ley-de-vivienda-alquiler' },
     ],
   },
   {
@@ -378,7 +384,7 @@ export const articulos: Articulo[] = [
     fecha: '15 jul 2026',
     lectura: '8 min',
     imagen: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80',
-    metaDescription: 'Ley de Vivienda y alquiler en 2026: zonas tensionadas, grandes tenedores, límites de renta, índices de actualización y derechos del propietario. Guía completa.',
+    metaDescription: 'Ley de Vivienda 2023 explicada para propietarios: zonas tensionadas, grandes tenedores, límite de renta y actualización. Qué te afecta en 2026.',
     contenido: [
       { tipo: 'p', texto: 'La Ley 12/2023, de 24 de mayo, por el derecho a la vivienda, es la primera ley estatal de vivienda en España desde 1946. Su impacto en el mercado del alquiler ha sido significativo y sigue generando debate entre propietarios, inquilinos y expertos. Esta guía explica los puntos clave que afectan directamente a los propietarios que tienen o quieren poner un piso en alquiler.' },
       { tipo: 'toc' },
@@ -417,9 +423,8 @@ export const articulos: Articulo[] = [
       { pregunta: '¿Afecta la Ley de Vivienda a los pisos alquilados a empresas?', respuesta: 'No. Los contratos de arrendamiento de uso distinto a vivienda (empresa como arrendataria) no están bajo el ámbito de la LAU residencial ni de la Ley de Vivienda 2023.' },
     ],
     enlaces: [
-      { texto: 'Nueva ley para echar inquilinos: qué cambió y qué sigue igual', href: '/blog/nueva-ley-para-echar-inquilinos' },
-      { texto: 'Prórroga del contrato de alquiler: plazos y cómo evitarla', href: '/blog/prorroga-contrato-alquiler' },
-      { texto: 'Contrato de arrendamiento de uso distinto a vivienda', href: '/blog/contrato-arrendamiento-uso-distinto-vivienda-propietarios' },
+      { texto: 'nueva ley de alquiler 2026', href: '/blog/nueva-ley-para-echar-inquilinos' },
+      { texto: 'gestión de alquiler en Zaragoza', href: '/gestion-alquiler-zaragoza' },
     ],
   },
   {
@@ -432,7 +437,7 @@ export const articulos: Articulo[] = [
     fecha: '14 jul 2026',
     lectura: '7 min',
     imagen: 'https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=800&q=80',
-    metaDescription: 'Prórroga contrato alquiler en 2026: plazos legales, cuándo aplica la prórroga obligatoria, tácita reconducción y cómo evitar que el inquilino permanezca más de lo deseado.',
+    metaDescription: 'Prórroga del contrato de alquiler en 2026: cuánto dura por ley, cuándo se prorroga sola y qué puede hacer el propietario para recuperar su piso.',
     contenido: [
       { tipo: 'p', texto: 'La prórroga del contrato de alquiler es la extensión automática del contrato una vez que ha llegado a su fecha de vencimiento. En España, la LAU establece un sistema de prórrogas obligatorias que protege al inquilino y obliga al propietario a mantener el contrato más allá del plazo inicialmente pactado, salvo excepciones.' },
       { tipo: 'toc' },
@@ -470,9 +475,9 @@ export const articulos: Articulo[] = [
       { pregunta: '¿El inquilino puede irse antes de que acabe el contrato?', respuesta: 'Sí, a partir del 6º mes puede desistir del contrato con 2 meses de preaviso. Antes del 6º mes, podría tener que indemnizar al propietario con una mensualidad por año restante.' },
     ],
     enlaces: [
-      { texto: 'Ley de Vivienda y alquiler: todo lo que necesitas saber en 2026', href: '/blog/ley-de-vivienda-alquiler' },
-      { texto: '¿Se puede echar a un inquilino por necesitar el piso?', href: '/blog/se-puede-echar-a-un-inquilino-por-necesitar-el-piso' },
-      { texto: 'Rent to Rent: qué es y por qué beneficia al propietario', href: '/blog/rent-to-rent-que-es-beneficios-propietario' },
+      { texto: 'contrato de arrendamiento de uso distinto de vivienda', href: '/blog/contrato-arrendamiento-uso-distinto-vivienda-propietarios' },
+      { texto: 'ley de vivienda y alquiler', href: '/blog/ley-de-vivienda-alquiler' },
+      { texto: 'recuperar el piso por causa de necesidad', href: '/blog/se-puede-echar-a-un-inquilino-por-necesitar-el-piso' },
     ],
   },
   {
@@ -485,7 +490,7 @@ export const articulos: Articulo[] = [
     fecha: '13 jul 2026',
     lectura: '9 min',
     imagen: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80',
-    metaDescription: 'Qué hacer con un piso en herencia en 2026: aceptar o renunciar, impuestos, trámites, vender, alquilar o gestionar. Guía completa para herederos de inmuebles.',
+    metaDescription: 'Piso en herencia: qué hacer al heredar, impuestos, qué pasa si hay hermanos y si te conviene vender, alquilar o que otro lo gestione por ti.',
     contenido: [
       { tipo: 'p', texto: 'Heredar un piso es, para muchas familias, una mezcla de alivio económico y complejidad emocional y administrativa. El piso existe, hay que hacer algo con él, y las opciones no siempre están claras. Esta guía responde a las preguntas más frecuentes que nos hacen propietarios que han heredado una vivienda y no saben por dónde empezar.' },
       { tipo: 'toc' },
@@ -536,9 +541,7 @@ export const articulos: Articulo[] = [
       { pregunta: '¿Puedo renunciar solo a parte de la herencia?', respuesta: 'No. La herencia es un todo: o se acepta completa o se renuncia completa. No puedes quedarte el piso y renunciar a las deudas.' },
     ],
     enlaces: [
-      { texto: 'Cómo alquilar tu piso sin preocupaciones en 2026', href: '/blog/como-alquilar-piso-sin-preocupaciones-2026' },
-      { texto: 'Rent to Rent: qué es y por qué puede ser la mejor decisión para tu piso heredado', href: '/blog/rent-to-rent-que-es-beneficios-propietario' },
-      { texto: 'Ley de Vivienda y alquiler: lo que todo propietario debe saber', href: '/blog/ley-de-vivienda-alquiler' },
+      { texto: 'que otro gestione el piso por ti', href: '/' },
     ],
   },
   {
@@ -551,7 +554,7 @@ export const articulos: Articulo[] = [
     fecha: '12 jul 2026',
     lectura: '9 min',
     imagen: 'https://images.unsplash.com/photo-1560440021-33f9b867899d?w=800&q=80',
-    metaDescription: 'Cómo echar a un inquiokupa en 2026: diferencia con okupa, proceso de desahucio, plazos reales, vulnerabilidad y cómo protegerse antes de que ocurra.',
+    metaDescription: 'Cómo echar a un inquiokupa en 2026: diferencia con el okupa, pasos del desahucio, plazos reales, vulnerabilidad y errores que alargan el proceso.',
     contenido: [
       { tipo: 'p', texto: 'El término "inquiokupa" se ha popularizado en los últimos años para describir una figura muy específica y muy distinta de la okupación ilegal: el inquilino que entró en la vivienda de forma completamente legal, con contrato firmado, pero que en algún momento dejó de pagar y se niega a abandonar el inmueble. Entender esta distinción es fundamental para saber cómo actuar.' },
       { tipo: 'toc' },
@@ -610,10 +613,7 @@ export const articulos: Articulo[] = [
       { pregunta: '¿Cuánto cuesta el proceso de desahucio contra un inquiokupa?', respuesta: 'Entre 800€ y 2.500€ en honorarios de abogado y procurador, más tasas judiciales si aplican. Si tienes seguro de impago, estos costes suelen estar cubiertos.' },
     ],
     enlaces: [
-      { texto: 'Trucos para echar a un inquilino que no paga: pasos legales', href: '/blog/trucos-para-echar-a-un-inquilino-que-no-paga' },
-      { texto: 'Inquiokupación: qué es y cómo evitarla como propietario', href: '/blog/inquiocupacion-como-evitarla-propietario' },
-      { texto: 'Nueva ley para echar inquilinos: qué ha cambiado en 2026', href: '/blog/nueva-ley-para-echar-inquilinos' },
-      { texto: 'Impagos en el alquiler: el coste real que nadie calcula', href: '/blog/impagos-alquiler-coste-real-propietario' },
+      { texto: 'inquiokupa', href: '/blog/inquiocupacion-como-evitarla-propietario' },
     ],
   },
   {
@@ -626,7 +626,10 @@ export const articulos: Articulo[] = [
     fecha: '10 jun 2026',
     lectura: '10 min',
     imagen: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80',
-    metaDescription: 'Guía práctica 2026 para propietarios que quieren alquilar su piso sin riesgos: opciones disponibles, cómo elegir inquilino, qué contratos usar y cómo cobrar siempre.',
+    metaDescription: 'Quieres alquilar tu piso y no sabes por dónde empezar: precio, contrato, inquilino, seguro y alternativas. Guía paso a paso para propietarios en 2026.',
+    enlaces: [
+      { texto: 'piso en herencia', href: '/blog/piso-en-herencia-que-hacer' },
+    ],
     contenido: [
       { tipo: 'p', texto: 'El mercado del alquiler en España atraviesa un momento de alta tensión. La escasez de oferta en ciudades como Zaragoza o Huesca convive con un clima de desconfianza entre propietarios que han visto o vivido situaciones de impago, okupación o conflictos prolongados. Si tienes un piso y te planteas ponerlo en alquiler, esta guía te ayudará a tomar la decisión con información real.' },
       { tipo: 'h2', texto: 'El contexto del alquiler en 2026: qué ha cambiado' },

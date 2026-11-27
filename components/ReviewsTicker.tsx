@@ -46,7 +46,7 @@ function ReviewCard({ r }: { r: typeof reviews[0] }) {
 
 export default function ReviewsTicker() {
   return (
-    <section className="pt-24 pb-14 sm:pt-28 sm:pb-20 fade-top-navy overflow-hidden">
+    <section className="pb-14 sm:pb-20 fade-top-navy overflow-hidden">
       <div className="text-center mb-8 sm:mb-10 px-4">
         <span className="section-label">Opiniones reales</span>
         <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light">

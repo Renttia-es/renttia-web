@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import ContactForm from './ContactForm'
 import StickyCtaBar from './StickyCtaBar'
 import Breadcrumbs from './Breadcrumbs'
@@ -15,6 +16,7 @@ interface LandingPropietarioProps {
   pisosActivos: number
   heroImagen?: string
   fuente?: string
+  comparativaH2?: string
 }
 
 function getFaqs() {
@@ -167,6 +169,7 @@ export default function LandingPropietario({
   pisosActivos,
   heroImagen = 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=85',
   fuente,
+  comparativaH2,
 }: LandingPropietarioProps) {
   const faqs = getFaqs()
 
@@ -245,7 +248,7 @@ export default function LandingPropietario({
               style={{ boxShadow: '0 0 0 1px rgba(18,52,98,0.10),0 8px 40px rgba(18,52,98,0.14)' }}
             >
               <h2 className="font-serif text-navy text-xl sm:text-2xl font-light mb-1">
-                ¿Encaja tu piso con nuestro modelo?
+                ¿Encaja tu piso en {ciudad}?
               </h2>
               <p className="font-sans text-gray-500 text-sm mb-5">
                 Evaluamos tu piso sin coste. Respuesta en menos de 24 horas. Sin compromiso.
@@ -262,7 +265,7 @@ export default function LandingPropietario({
           <div className="max-w-2xl mx-auto text-center mb-10 lg:mb-14">
             <span className="section-label">Lo que te preocupa</span>
             <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
-              Los tres miedos de cualquier propietario
+              Los tres miedos de cualquier propietario y cómo los resolvemos
             </h2>
             <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed">
               {dolorTexto}
@@ -304,7 +307,7 @@ export default function LandingPropietario({
               La diferencia Renttia
             </span>
             <h2 className="font-serif text-white text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
-              Somos tu inquilino perfecto. Nosotros firmamos, tú cobras.
+              Cómo trabajamos en {ciudad}
             </h2>
             <p className="font-serif font-light text-white/75 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
               No somos una gestora. Somos literalmente tu inquilino: firmamos el contrato contigo,
@@ -338,10 +341,13 @@ export default function LandingPropietario({
             <div>
               <span className="section-label">Mercado local</span>
               <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
-                El mercado del alquiler en {ciudad}
+                El mercado del alquiler en {ciudad} (datos 2026)
               </h2>
-              <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed mb-7">
+              <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed mb-4">
                 {mercadoTexto}
+              </p>
+              <p className="font-sans text-navy text-base leading-relaxed mb-7">
+                Lo que te afecta está en la <Link href="/blog/ley-de-vivienda-alquiler" className="underline underline-offset-4 hover:text-cta">ley de vivienda y alquiler</Link>.
               </p>
               <a href="#contacto" className="btn-cta w-full sm:w-auto text-center text-sm">
                 Consulta si tu piso encaja →
@@ -370,7 +376,7 @@ export default function LandingPropietario({
           <div className="max-w-3xl mb-10 lg:mb-12">
             <span className="section-label">Comparativa</span>
             <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
-              Renttia frente a otras opciones en {ciudad}
+              {comparativaH2 ?? `Renttia frente a otras opciones en ${ciudad}`}
             </h2>
             <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed">
               El alquiler tradicional te deja todo el riesgo a ti y un seguro de impago te cubre tarde y con condiciones. Con Renttia, el contrato es con nosotros y la renta llega cada mes.
@@ -424,7 +430,7 @@ export default function LandingPropietario({
               Preguntas frecuentes
             </span>
             <h2 className="font-serif text-white text-2xl sm:text-3xl lg:text-4xl font-light">
-              Lo que nos preguntan los propietarios de {ciudad}
+              Preguntas frecuentes de propietarios en {ciudad}
             </h2>
           </div>
           <div className="bg-white/5 border border-white/10 rounded-2xl sm:rounded-3xl px-5 sm:px-8 py-2 backdrop-blur-sm">
