@@ -21,7 +21,6 @@ const CIUDADES = [
   'gestion-alquiler-zaragoza',
   'gestion-alquiler-huesca',
   'gestion-alquiler-logrono',
-  'gestion-alquiler-burgos',
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

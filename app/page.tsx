@@ -18,7 +18,7 @@ const websiteJsonLd = {
 export const metadata: Metadata = {
   title: { absolute: 'Gestión de alquileres con renta garantizada | Renttia' },
   description:
-    'Gestión de alquileres en Zaragoza, Huesca, Logroño y Burgos: firmamos contigo, cobras cada mes y nos ocupamos de todo. Pide tu valoración gratuita.',
+    'Gestión de alquileres en Zaragoza, Huesca y Logroño: firmamos contigo, cobras cada mes y nos ocupamos de todo. Pide tu valoración gratuita.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Gestión de alquileres con renta garantizada | Renttia',
@@ -47,13 +47,6 @@ const ciudadesPropietarios = [
     pisos: 0, ocupacion: '—',
     imagen: '/hab-escritorio.jpg',
     titulo: 'Nueva ciudad: gestión de pisos compartidos en Logroño',
-  },
-  {
-    ciudad: 'Burgos', slug: 'gestion-alquiler-burgos',
-    descripcion: 'Llegamos a Burgos. Si tienes un piso de 3 habitaciones, más el salón, lo vemos contigo.',
-    pisos: 0, ocupacion: '—',
-    imagen: '/hab-armario.jpg',
-    titulo: 'Gestión de pisos compartidos en Burgos',
   },
 ]
 
@@ -112,7 +105,7 @@ const faqsHome = [
   },
   {
     pregunta: '¿En qué ciudades gestionáis alquileres?',
-    respuesta: 'Trabajamos en Zaragoza, Huesca, Logroño y Burgos.',
+    respuesta: 'Trabajamos en Zaragoza, Huesca y Logroño.',
   },
   {
     pregunta: '¿Cómo recupero mi piso al terminar el contrato?',
@@ -146,7 +139,7 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-sans text-xs sm:text-sm font-medium text-white/90 fade-in backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#F5C842' }} />
-              Zaragoza, Huesca, Logroño y Burgos
+              Zaragoza, Huesca y Logroño
             </p>
             <h1 className="h1-hero text-white mt-6 [text-wrap:balance] fade-up">
               Gestión de alquileres con renta <span className="serif-italic" style={{ color: '#F5C842' }}>garantizada</span>
@@ -314,7 +307,7 @@ export default function HomePage() {
             <Reveal delay={60} className="sm:col-span-2 lg:col-span-1">
               <div className="h-full rounded-3xl border border-navy/10 bg-white p-6 sm:p-8 shadow-[0_8px_32px_rgba(18,52,98,0.06)] min-h-[200px]">
                 <p className="font-sans text-sm font-medium text-slate-500">Dónde operamos</p>
-                <h2 className="font-serif text-navy text-xl font-semibold mt-1">Gestionamos alquileres en Zaragoza, Huesca, Logroño y Burgos</h2>
+                <h2 className="font-serif text-navy text-xl font-semibold mt-1">Gestionamos alquileres en Zaragoza, Huesca y Logroño</h2>
                 <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
                   {ciudadesPropietarios.map(c => (
                     <li key={c.slug}>

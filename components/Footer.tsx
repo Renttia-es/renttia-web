@@ -5,7 +5,6 @@ const propietarios = [
   { label: 'Gestión en Zaragoza', href: '/gestion-alquiler-zaragoza'  },
   { label: 'Gestión en Huesca',   href: '/gestion-alquiler-huesca'    },
   { label: 'Gestión en Logroño',  href: '/gestion-alquiler-logrono'   },
-  { label: 'Gestión en Burgos',   href: '/gestion-alquiler-burgos'    },
 ]
 
 
@@ -34,7 +33,7 @@ export default function Footer() {
               />
             </Link>
             <p className="font-sans text-sm leading-relaxed text-white/85 mb-5">
-              Gestión profesional de inmuebles en Zaragoza, Huesca, Logroño y Burgos.
+              Gestión profesional de inmuebles en Zaragoza, Huesca y Logroño.
               Alquiler de habitaciones premium, sin complicaciones para el propietario.
             </p>
             <a href="mailto:hola@renttia.es"
@@ -87,7 +86,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Renttia. Todos los derechos reservados.
           </p>
           <p className="font-sans text-xs text-white/30">
-            Zaragoza · Huesca · Logroño · Burgos
+            Zaragoza · Huesca · Logroño
           </p>
         </div>
       </div>

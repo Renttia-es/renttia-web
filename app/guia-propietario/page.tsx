@@ -208,7 +208,7 @@ export default function GuiaPropietarioPage() {
 
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-24 lg:py-28 grid lg:grid-cols-[1.25fr_0.75fr] gap-12 items-center">
           <div>
-            <p className="font-sans text-sm font-semibold text-white/90 mb-4">Zaragoza · Huesca · Logroño · Burgos</p>
+            <p className="font-sans text-sm font-semibold text-white/90 mb-4">Zaragoza · Huesca · Logroño</p>
             <h1 className="font-serif text-white text-[2.3rem] sm:text-6xl lg:text-[4.1rem] font-semibold leading-[1.04] tracking-tight mb-6 [text-wrap:balance]">
               Un inquilino que paga el día 1,{' '}
               <span className="italic" style={{ color: GOLD }}>no protesta y deja el piso mejor de como lo encontró.</span>

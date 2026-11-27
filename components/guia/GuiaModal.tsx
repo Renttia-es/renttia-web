@@ -123,7 +123,6 @@ export default function GuiaModal() {
                   <option value="zaragoza">Zaragoza</option>
                   <option value="huesca">Huesca</option>
                   <option value="logrono">Logroño</option>
-                  <option value="burgos">Burgos</option>
                   <option value="otra">Otra</option>
                 </select>
               </div>

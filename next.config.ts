@@ -27,7 +27,8 @@ const nextConfig: NextConfig = {
       { source: '/piso-vacio',      destination: '/calculadora-gastos',  permanent: true },
       { source: '/normativa-2024',  destination: '/normativa-vivienda',  permanent: true },
       { source: '/logrono', destination: '/gestion-alquiler-logrono', permanent: true },
-      { source: '/burgos',  destination: '/gestion-alquiler-burgos', permanent: true },
+      { source: '/burgos', destination: '/', permanent: true },
+      { source: '/gestion-alquiler-burgos', destination: '/', permanent: true },
       // ── Habitaciones retiradas (aún no operamos habitaciones) → home ──────
       { source: '/habitaciones',        destination: '/', permanent: true },
       { source: '/habitaciones/:path*', destination: '/', permanent: true },

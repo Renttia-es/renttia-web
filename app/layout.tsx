@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: '%s | Renttia',
   },
   description:
-    'Renttia gestiona tu piso en Zaragoza, Huesca, Logroño y Burgos. Alquiler de habitaciones premium: cobras el día 1, sin impagos y sin llamadas. Gestión profesional de inmuebles.',
+    'Renttia gestiona tu piso en Zaragoza, Huesca y Logroño. Alquiler de habitaciones premium: cobras el día 1, sin impagos y sin llamadas. Gestión profesional de inmuebles.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -51,14 +51,13 @@ const jsonLd = {
   name: 'Renttia',
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
-  description: 'Gestión profesional de inmuebles en Zaragoza, Huesca, Logroño y Burgos. Alquiler garantizado el día 1, sin impagos ni gestión para el propietario.',
+  description: 'Gestión profesional de inmuebles en Zaragoza, Huesca y Logroño. Alquiler garantizado el día 1, sin impagos ni gestión para el propietario.',
   email: 'hola@renttia.es',
   telephone: '+34692876136',
   areaServed: [
     { '@type': 'City', name: 'Zaragoza' },
     { '@type': 'City', name: 'Huesca' },
     { '@type': 'City', name: 'Logroño' },
-    { '@type': 'City', name: 'Burgos' },
   ],
   sameAs: ['https://www.facebook.com/renttia'],
 }

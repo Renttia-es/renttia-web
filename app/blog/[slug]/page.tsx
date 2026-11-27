@@ -28,7 +28,6 @@ const CIUDADES_POST: [string, string][] = [
   ['Zaragoza', '/gestion-alquiler-zaragoza'],
   ['Huesca', '/gestion-alquiler-huesca'],
   ['Logroño', '/gestion-alquiler-logrono'],
-  ['Burgos', '/gestion-alquiler-burgos'],
 ]
 
 export async function generateStaticParams() {
@@ -265,7 +264,7 @@ export default async function ArticuloPage({ params }: Props) {
             {/* Cierre — enlaces a las ciudades */}
             <div className="mt-12 pt-10 border-t border-gray-100">
               <h2 className="font-serif text-navy text-xl sm:text-2xl font-light mb-6">
-                ¿Tienes un piso en Zaragoza, Huesca, Logroño o Burgos?
+                ¿Tienes un piso en Zaragoza, Huesca o Logroño?
               </h2>
               <div className="flex flex-wrap gap-3 mb-6">
                 {CIUDADES_POST.map(([nombre, href]) => (

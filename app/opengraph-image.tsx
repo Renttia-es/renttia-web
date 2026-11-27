@@ -54,7 +54,7 @@ export default function OpengraphImage() {
             display: 'flex',
           }}
         >
-          Zaragoza · Huesca · Logroño · Burgos
+          Zaragoza · Huesca · Logroño
         </div>
       </div>
     ),

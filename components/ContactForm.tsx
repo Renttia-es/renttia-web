@@ -86,7 +86,6 @@ export default function ContactForm({ ciudad = '', dark = false, fuente = 'web-g
             <option value="zaragoza">Zaragoza</option>
             <option value="huesca">Huesca</option>
             <option value="logrono">Logroño</option>
-            <option value="burgos">Burgos</option>
           </select>
         </div>
         <div>

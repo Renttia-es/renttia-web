@@ -10,7 +10,6 @@ const ciudades = [
   { label: 'Zaragoza', href: '/gestion-alquiler-zaragoza' },
   { label: 'Huesca',   href: '/gestion-alquiler-huesca'   },
   { label: 'Logroño',  href: '/gestion-alquiler-logrono'  },
-  { label: 'Burgos',   href: '/gestion-alquiler-burgos'   },
 ]
 
 export default function Header() {
@@ -240,7 +239,6 @@ export default function Header() {
                       <option value="zaragoza">Zaragoza</option>
                       <option value="huesca">Huesca</option>
                       <option value="logrono">Logroño</option>
-                      <option value="burgos">Burgos</option>
                     </select>
                   </div>
                   <div>
