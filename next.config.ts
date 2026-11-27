@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
       { source: '/piso-vacio',      destination: '/calculadora-gastos',  permanent: true },
       { source: '/normativa-2024',  destination: '/normativa-vivienda',  permanent: true },
       { source: '/logrono', destination: '/gestion-alquiler-logrono', permanent: true },
+      // Burgos retirado: las direcciones antiguas vuelven a la home.
       { source: '/burgos', destination: '/', permanent: true },
       { source: '/gestion-alquiler-burgos', destination: '/', permanent: true },
       // ── Habitaciones retiradas (aún no operamos habitaciones) → home ──────
