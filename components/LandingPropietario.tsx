@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import ContactForm from './ContactForm'
 import StickyCtaBar from './StickyCtaBar'
 import Breadcrumbs from './Breadcrumbs'
@@ -202,7 +203,7 @@ export default function LandingPropietario({
         <div className="absolute inset-0">
           <Image
             src={heroImagen}
-            alt={`Gestión de alquiler en ${ciudad}`}
+            alt={`Habitación para la gestión de alquiler en ${ciudad}`}
             fill
             priority
             sizes="100vw"
@@ -213,7 +214,7 @@ export default function LandingPropietario({
         </div>
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-10 sm:pt-24 sm:pb-16 lg:pt-32 lg:pb-20 w-full">
           <div className="mb-6">
-            <Breadcrumbs items={[{ name: 'Inicio', href: '/' }, { name: `Gestión de alquiler en ${ciudad}`, href: `/gestion-alquiler-${slug}` }]} />
+            <Breadcrumbs items={[{ name: 'Gestión de alquileres con renta garantizada', href: '/' }, { name: `Gestión de alquiler en ${ciudad}`, href: `/gestion-alquiler-${slug}` }]} />
           </div>
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             {/* Copy */}
@@ -347,14 +348,21 @@ export default function LandingPropietario({
             <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
               {mercadoH2 ?? `El alquiler en ${ciudad}`}
             </h2>
-            <p className={`font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed ${mercadoCierre ? 'mb-4' : 'mb-7'}`}>
+            <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed mb-4">
               {mercadoTexto}
             </p>
             {mercadoCierre && (
-              <p className="font-sans text-navy text-base leading-relaxed mb-7">
+              <p className="font-sans text-navy text-base leading-relaxed mb-4">
                 {mercadoCierre}
               </p>
             )}
+            <p className="font-sans text-navy text-base leading-relaxed mb-7">
+              Antes de decidir, lee la{' '}
+              <Link href="/blog/ley-de-vivienda-alquiler" className="underline underline-offset-4 decoration-navy/30 hover:text-cta">
+                ley de vivienda y alquiler
+              </Link>
+              .
+            </p>
             <a href="#contacto" className="btn-cta w-full sm:w-auto text-center text-sm">
               Consulta si tu piso encaja →
             </a>

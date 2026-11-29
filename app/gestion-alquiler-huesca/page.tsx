@@ -4,11 +4,12 @@ import LandingPropietario from '@/components/LandingPropietario'
 export const metadata: Metadata = {
   title: { absolute: 'Gestión de alquiler en Huesca: cobra cada mes | Renttia' },
   description:
-    'Piso cerrado o heredado en Huesca: lo vemos desde aquí, lo ponemos al día si hace falta y cobras el día 1.',
+    'Gestión de alquiler en Huesca: renta garantizada cada mes, sin impagos ni llamadas. Ponemos tu piso a punto a nuestro cargo. Pide tu valoración gratuita.',
   alternates: { canonical: '/gestion-alquiler-huesca' },
   openGraph: {
     title: 'Gestión de alquiler en Huesca: cobra cada mes | Renttia',
-    description: 'Un piso cerrado o heredado en Huesca también cobra el día 1. Lo vemos desde aquí.',
+    description:
+      'Gestión de alquiler en Huesca: renta garantizada cada mes, sin impagos ni llamadas. Ponemos tu piso a punto a nuestro cargo. Pide tu valoración gratuita.',
     url: '/gestion-alquiler-huesca',
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Renttia · Gestión de alquiler garantizado' }],
   },
@@ -20,7 +21,7 @@ export default function HuescaPage() {
       ciudad="Huesca"
       slug="huesca"
       eyebrow="Huesca · desde Jaca, no de paso"
-      h1="En Huesca, un piso cerrado también cobra el día 1"
+      h1="Gestión de alquiler en Huesca con renta garantizada"
       heroSubtitulo="Muchos llevan meses sin abrirse o vienen de una herencia. Nacimos en Jaca. Lo vemos, lo ponemos al día si hace falta y firmamos nosotros."
       bullets={[
         'Si el piso lleva cerrado, lo abrimos nosotros',
@@ -28,9 +29,7 @@ export default function HuescaPage() {
         'La renta entra el día 1',
         'Mínimo: 3 habitaciones, más el salón',
       ]}
-      formTitulo="Si está en Huesca, lo vemos"
       formTexto="Cerrado, heredado o ya alquilado. Te llamamos en menos de 24 horas."
-      dolorH2="Un piso quieto en Huesca tampoco se cuida solo"
       dolorTexto="Ciudad pequeña no quiere decir problema pequeño. El piso cerrado, heredado o alquilado a quien conoces de toda la vida tiene los mismos tres finales."
       dolores={[
         {
@@ -46,7 +45,6 @@ export default function HuescaPage() {
           texto: 'Humedad, muebles viejos, una cocina que ya no se puede enseñar.',
         },
       ]}
-      solucionH2="Lo llevamos desde cerca"
       solucionTexto="No es una oficina que visita Huesca de vez en cuando. Nacimos en Jaca. El contrato es con nosotros, la renta entra el día 1 y el día a día del piso lo llevamos nosotros."
       ventajasCopy={[
         {
@@ -74,9 +72,9 @@ export default function HuescaPage() {
           texto: 'Luz, agua, gas e internet, desde la firma.',
         },
       ]}
-      mercadoH2="Quién busca habitación en Huesca"
+      mercadoH2="El mercado del alquiler en Huesca"
       mercadoTexto="Campus, el San Jorge y quien baja del Pirineo a vivir en la ciudad. La habitación se pide. Lo que suele faltar es quien se ocupe del piso. Hacen falta 3 habitaciones y el salón. Si lleva tiempo cerrado, lo vemos igual."
-      comparativaH2="Alquilarlo tú, asegurarlo, o dejárnoslo"
+      comparativaH2="Renttia frente a otras opciones en Huesca"
       comparativaIntro="En Huesca mucha gente alquila a alguien conocido y se queda sin red. Un seguro cubre una parte, tarde. Con nosotros el contrato es directo y la renta entra el día 1."
       faqExtra={{
         pregunta: '¿Y si el piso es de un familiar que ya no está?',
