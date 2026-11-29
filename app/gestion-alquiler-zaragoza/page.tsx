@@ -76,15 +76,12 @@ export default function ZaragozaPage() {
       ]}
       mercadoH2="Dónde encaja un piso en Zaragoza"
       mercadoTexto="Actur, Delicias, Universidad y Centro concentran a quien busca habitación: campus, hospitales y oficinas. El piso tiene que tener 3 habitaciones y el salón. Si ya está listo, entramos antes. Si necesita un lavado de cara, lo hacemos nosotros."
-      mercadoCierre="Esa renta media es la de la zona. La de tu piso la vemos cuando nos lo cuentas."
       comparativaH2="Renttia frente a otras opciones en Zaragoza (programa ALZA)"
       comparativaIntro="En Zaragoza el anuncio, el seguro y la inmobiliaria te dejan a ti al otro lado del teléfono. El contrato con Renttia no."
       faqExtra={{
         pregunta: '¿Tiene que estar en el centro?',
         respuesta: 'No. Actur, Delicias, Universidad o Centro: lo que importa es que tenga 3 habitaciones y salón.',
       }}
-      rentaMedia="900€"
-      pisosActivos={40}
     />
   )
 }

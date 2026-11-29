@@ -82,8 +82,6 @@ export default function HuescaPage() {
         pregunta: '¿Y si el piso es de un familiar que ya no está?',
         respuesta: 'Lo vemos igual. Heredado o cerrado encaja si tiene 3 habitaciones y salón.',
       }}
-      rentaMedia="580€"
-      pisosActivos={8}
     />
   )
 }

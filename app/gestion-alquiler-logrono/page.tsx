@@ -82,8 +82,6 @@ export default function LogronoPage() {
         pregunta: '¿Hace falta que yo viva en Logroño?',
         respuesta: 'No. El piso puede estar en la ciudad y tú en otro sitio. Las llamadas las cogemos nosotros.',
       }}
-      rentaMedia="700€"
-      pisosActivos={18}
     />
   )
 }

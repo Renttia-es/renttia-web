@@ -10,8 +10,6 @@ interface LandingPropietarioProps {
   heroSubtitulo: string
   dolorTexto: string
   mercadoTexto: string
-  rentaMedia: string
-  pisosActivos: number
   heroImagen?: string
   fuente?: string
   comparativaH2?: string
@@ -170,8 +168,6 @@ export default function LandingPropietario({
   heroSubtitulo,
   dolorTexto,
   mercadoTexto,
-  rentaMedia,
-  pisosActivos,
   heroImagen = 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=85',
   fuente,
   comparativaH2,
@@ -229,20 +225,6 @@ export default function LandingPropietario({
               <p className="font-serif font-light text-white/85 text-lg sm:text-xl leading-relaxed mb-6 sm:mb-8">
                 {heroSubtitulo}
               </p>
-
-              {pisosActivos > 0 && (
-                <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-6 sm:mb-8">
-                  {[
-                    { v: pisosActivos + '+', l: 'Pisos activos' },
-                    { v: rentaMedia,         l: 'Renta en zona' },
-                  ].map(s => (
-                    <div key={s.l} className="bg-white/10 backdrop-blur-sm rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-white/15">
-                      <p className="font-serif text-white text-base sm:text-2xl font-light">{s.v}</p>
-                      <p className="font-sans text-white/50 text-[0.55rem] sm:text-xs mt-0.5 sm:mt-1">{s.l}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
 
               {/* Trust bullets */}
               <ul className="space-y-2.5">
@@ -354,36 +336,22 @@ export default function LandingPropietario({
       {/* ── 4. MERCADO LOCAL — blanco ─────────────────────────────── */}
       <section className="py-14 lg:py-24 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div>
-              <span className="section-label">Mercado local</span>
-              <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
-                {mercadoH2 ?? `El alquiler en ${ciudad}`}
-              </h2>
-              <p className={`font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed ${mercadoCierre ? 'mb-4' : 'mb-7'}`}>
-                {mercadoTexto}
+          <div className="max-w-3xl">
+            <span className="section-label">Mercado local</span>
+            <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
+              {mercadoH2 ?? `El alquiler en ${ciudad}`}
+            </h2>
+            <p className={`font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed ${mercadoCierre ? 'mb-4' : 'mb-7'}`}>
+              {mercadoTexto}
+            </p>
+            {mercadoCierre && (
+              <p className="font-sans text-navy text-base leading-relaxed mb-7">
+                {mercadoCierre}
               </p>
-              {mercadoCierre && (
-                <p className="font-sans text-navy text-base leading-relaxed mb-7">
-                  {mercadoCierre}
-                </p>
-              )}
-              <a href="#contacto" className="btn-cta w-full sm:w-auto text-center text-sm">
-                Consulta si tu piso encaja →
-              </a>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                ...(rentaMedia ? [{ v: rentaMedia, l: 'Renta media en la zona', color: 'text-navy', bg: 'bg-navy-50' }] : []),
-                { v: '< 24h',        l: 'Tiempo de respuesta',     color: 'text-cta',         bg: 'bg-cta-light' },
-                { v: '100%',         l: 'Pisos sin impagos',       color: 'text-emerald-600', bg: 'bg-emerald-50' },
-              ].map(s => (
-                <div key={s.l} className={`${s.bg} rounded-2xl sm:rounded-3xl p-5 sm:p-7`}>
-                  <p className={`font-serif text-2xl sm:text-4xl font-light ${s.color}`}>{s.v}</p>
-                  <p className="font-sans font-normal text-gray-500 text-xs sm:text-sm mt-1.5">{s.l}</p>
-                </div>
-              ))}
-            </div>
+            )}
+            <a href="#contacto" className="btn-cta w-full sm:w-auto text-center text-sm">
+              Consulta si tu piso encaja →
+            </a>
           </div>
         </div>
       </section>
