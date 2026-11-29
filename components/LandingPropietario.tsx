@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import ContactForm from './ContactForm'
 import StickyCtaBar from './StickyCtaBar'
 import Breadcrumbs from './Breadcrumbs'
@@ -12,11 +11,23 @@ interface LandingPropietarioProps {
   dolorTexto: string
   mercadoTexto: string
   rentaMedia: string
-  ocupacionMedia: string
   pisosActivos: number
   heroImagen?: string
   fuente?: string
   comparativaH2?: string
+  comparativaIntro?: string
+  bullets?: string[]
+  formTitulo?: string
+  formTexto?: string
+  dolorH2?: string
+  dolores?: { titulo: string; texto: string }[]
+  solucionH2?: string
+  solucionTexto?: string
+  ventajasCopy?: { titulo: string; texto: string }[]
+  mercadoH2?: string
+  mercadoCierre?: string
+  faqExtra?: { pregunta: string; respuesta: string }
+  eyebrow?: string
 }
 
 function getFaqs() {
@@ -36,10 +47,6 @@ function getFaqs() {
     {
       pregunta: '¿Quién se encarga del mantenimiento y los desperfectos diarios?',
       respuesta: 'Nosotros nos ocupamos del mantenimiento ordinario, las reparaciones por uso y la limpieza periódica del piso. Nos interesa que la vivienda esté siempre en perfecto estado, por lo que mantendrá o mejorará su valor.',
-    },
-    {
-      pregunta: '¿Tengo que pagar alguna comisión por vuestra gestión?',
-      respuesta: 'No. No cobramos comisiones de gestión, ni mensualidades, ni tarifas ocultas al propietario. El importe de la renta pactado en el contrato es el que recibirás íntegro en tu cuenta cada mes.',
     },
     {
       pregunta: '¿Cómo seleccionáis a las personas que van a vivir en mi piso?',
@@ -62,11 +69,10 @@ const comparativa = {
   filas: [
     { criterio: 'Quién te paga la renta', tradicional: 'El inquilino, cuando puede y quiere', seguro: 'El inquilino; la aseguradora solo tras meses de impago y trámites', renttia: 'Renttia, como empresa, cada mes' },
     { criterio: 'Riesgo de impago', tradicional: 'Lo asumes tú', seguro: 'Cubierto en parte y con un límite de meses', renttia: 'Lo asumimos nosotros por completo' },
-    { criterio: 'Inquiokupación', tradicional: 'Posible y difícil de resolver', seguro: 'No la evita; solo cubre rentas hasta cierto punto', renttia: 'Imposible: tenemos acceso permanente a la vivienda' },
-    { criterio: 'Gestión de inquilinos y averías', tradicional: 'Tuya o de una inmobiliaria con comisión', seguro: 'Tuya', renttia: 'Nuestra: tú no recibes llamadas' },
+    { criterio: 'Inquiokupación', tradicional: 'Posible y difícil de resolver', seguro: 'No la evita; solo cubre rentas hasta cierto punto', renttia: 'Estancia temporal y acceso a las zonas comunes' },
+    { criterio: 'Gestión de inquilinos y averías', tradicional: 'Tuya o de una inmobiliaria', seguro: 'Tuya', renttia: 'Nuestra: tú no recibes llamadas' },
     { criterio: 'Puesta a punto del piso', tradicional: 'A tu cargo', seguro: 'A tu cargo', renttia: 'A nuestro cargo, antes de entrar' },
     { criterio: 'Requisitos al inquilino (nóminas, avales)', tradicional: 'Los valoras tú', seguro: 'Scoring estricto; muchos inquilinos no lo pasan', renttia: 'Ninguno para ti: el contrato es con nosotros' },
-    { criterio: 'Comisiones para el propietario', tradicional: 'Según la inmobiliaria', seguro: 'Prima anual del seguro', renttia: 'Ninguna: cobras la renta íntegra' },
   ],
 }
 
@@ -78,7 +84,7 @@ const dolorPoints = [
       </svg>
     ),
     titulo: 'Impagos e incertidumbre',
-    texto: 'La misma angustia cada mes: esperar la transferencia, reclamar, negociar. Un desahucio puede durar 2 años y costar más de 10.000€.',
+    texto: 'La misma angustia cada mes: esperar la transferencia, reclamar, negociar.',
   },
   {
     icon: (
@@ -107,8 +113,8 @@ const ventajas = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
-    titulo: 'Impago imposible',
-    texto: 'Te paga una empresa, no una persona física. Imposible que se olviden del día 1.',
+    titulo: 'Cobras el día 1',
+    texto: 'Te paga una empresa, no una persona. El día 1 entra la renta, haya habitaciones libres o no.',
   },
   {
     icon: (
@@ -116,8 +122,8 @@ const ventajas = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
       </svg>
     ),
-    titulo: 'Inquiokupación imposible',
-    texto: 'Tenemos acceso permanente a las zonas comunes. No existe ese escenario.',
+    titulo: 'Okupación fuera de tu contrato',
+    texto: 'Quien entra lo hace por habitación y de paso. El acceso es a las zonas comunes.',
   },
   {
     icon: (
@@ -165,13 +171,31 @@ export default function LandingPropietario({
   dolorTexto,
   mercadoTexto,
   rentaMedia,
-  ocupacionMedia,
   pisosActivos,
   heroImagen = 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=85',
   fuente,
   comparativaH2,
+  comparativaIntro,
+  bullets,
+  formTitulo,
+  formTexto,
+  dolorH2,
+  dolores,
+  solucionH2,
+  solucionTexto,
+  ventajasCopy,
+  mercadoH2,
+  mercadoCierre,
+  faqExtra,
+  eyebrow,
 }: LandingPropietarioProps) {
-  const faqs = getFaqs()
+  const faqs = [...(faqExtra ? [faqExtra] : []), ...getFaqs()]
+  const bulletsFinal = bullets ?? [
+    'Somos nosotros tu inquilino: firmamos, tú cobras',
+    'Un solo contrato, de larga duración',
+    'Acceso a las zonas comunes',
+    'La puesta a punto, a nuestro cargo',
+  ]
 
   return (
     <>
@@ -199,7 +223,7 @@ export default function LandingPropietario({
             {/* Copy */}
             <div>
               <span className="inline-block bg-white/10 border border-white/15 text-white/80 text-[0.65rem] font-sans font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mb-5">
-                Tu inquilino perfecto · {ciudad}
+                {eyebrow ?? `Tu inquilino perfecto · ${ciudad}`}
               </span>
               <h1 className="h1-hero text-white mb-4 sm:mb-5">{h1}</h1>
               <p className="font-serif font-light text-white/85 text-lg sm:text-xl leading-relaxed mb-6 sm:mb-8">
@@ -207,10 +231,9 @@ export default function LandingPropietario({
               </p>
 
               {pisosActivos > 0 && (
-                <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-6 sm:mb-8">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-6 sm:mb-8">
                   {[
                     { v: pisosActivos + '+', l: 'Pisos activos' },
-                    { v: ocupacionMedia,     l: 'Ocupación'     },
                     { v: rentaMedia,         l: 'Renta en zona' },
                   ].map(s => (
                     <div key={s.l} className="bg-white/10 backdrop-blur-sm rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-white/15">
@@ -223,12 +246,7 @@ export default function LandingPropietario({
 
               {/* Trust bullets */}
               <ul className="space-y-2.5">
-                {[
-                  'Somos nosotros tu inquilino: firmamos, tú cobras',
-                  'Contrato de arrendamiento revisado por abogado',
-                  'Inquiokupación imposible: acceso permanente a la vivienda',
-                  'Equipamos el piso antes de entrar, sin coste tuyo',
-                ].map(t => (
+                {bulletsFinal.map(t => (
                   <li key={t} className="flex items-center gap-3">
                     <span className="w-5 h-5 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
                       <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
@@ -248,10 +266,10 @@ export default function LandingPropietario({
               style={{ boxShadow: '0 0 0 1px rgba(18,52,98,0.10),0 8px 40px rgba(18,52,98,0.14)' }}
             >
               <h2 className="font-serif text-navy text-xl sm:text-2xl font-light mb-1">
-                ¿Encaja tu piso en {ciudad}?
+                {formTitulo ?? `¿Encaja tu piso en ${ciudad}?`}
               </h2>
               <p className="font-sans text-gray-500 text-sm mb-5">
-                Evaluamos tu piso sin coste. Respuesta en menos de 24 horas. Sin compromiso.
+                {formTexto ?? 'Evaluamos tu piso sin coste. Respuesta en menos de 24 horas. Sin compromiso.'}
               </p>
               <ContactForm ciudad={slug} fuente={fuente ?? `landing-${slug}`} />
             </div>
@@ -265,7 +283,7 @@ export default function LandingPropietario({
           <div className="max-w-2xl mx-auto text-center mb-10 lg:mb-14">
             <span className="section-label">Lo que te preocupa</span>
             <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
-              Los tres miedos de cualquier propietario y cómo los resolvemos
+              {dolorH2 ?? 'Los tres miedos de cualquier propietario y cómo los resolvemos'}
             </h2>
             <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed">
               {dolorTexto}
@@ -281,8 +299,8 @@ export default function LandingPropietario({
                 <div className="w-11 h-11 rounded-xl bg-red-50 text-red-400 flex items-center justify-center mb-4 group-hover:bg-red-500 group-hover:text-white transition-all duration-300">
                   {d.icon}
                 </div>
-                <h3 className="font-serif text-navy text-lg font-normal mb-2">{d.titulo}</h3>
-                <p className="font-sans font-normal text-gray-500 text-sm leading-relaxed">{d.texto}</p>
+                <h3 className="font-serif text-navy text-lg font-normal mb-2">{dolores?.[i]?.titulo ?? d.titulo}</h3>
+                <p className="font-sans font-normal text-gray-500 text-sm leading-relaxed">{dolores?.[i]?.texto ?? d.texto}</p>
               </div>
             ))}
           </div>
@@ -307,11 +325,10 @@ export default function LandingPropietario({
               La diferencia Renttia
             </span>
             <h2 className="font-serif text-white text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
-              Cómo trabajamos en {ciudad}
+              {solucionH2 ?? `Cómo trabajamos en ${ciudad}`}
             </h2>
             <p className="font-serif font-light text-white/75 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-              No somos una gestora. Somos literalmente tu inquilino: firmamos el contrato contigo,
-              asumimos toda la responsabilidad y tú no vuelves a saber nada del piso.
+              {solucionTexto ?? 'Firmamos el contrato contigo y pasamos a ser tu inquilino. La renta entra el día 1 y el día a día del piso lo llevamos nosotros.'}
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -325,8 +342,8 @@ export default function LandingPropietario({
                   {v.icon}
                 </div>
                 <div>
-                  <h3 className="font-serif text-navy text-base font-normal mb-1.5">{v.titulo}</h3>
-                  <p className="font-sans font-normal text-gray-500 text-sm leading-relaxed">{v.texto}</p>
+                  <h3 className="font-serif text-navy text-base font-normal mb-1.5">{ventajasCopy?.[i]?.titulo ?? v.titulo}</h3>
+                  <p className="font-sans font-normal text-gray-500 text-sm leading-relaxed">{ventajasCopy?.[i]?.texto ?? v.texto}</p>
                 </div>
               </div>
             ))}
@@ -341,14 +358,16 @@ export default function LandingPropietario({
             <div>
               <span className="section-label">Mercado local</span>
               <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
-                El mercado del alquiler en {ciudad} (datos 2026)
+                {mercadoH2 ?? `El alquiler en ${ciudad}`}
               </h2>
-              <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed mb-4">
+              <p className={`font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed ${mercadoCierre ? 'mb-4' : 'mb-7'}`}>
                 {mercadoTexto}
               </p>
-              <p className="font-sans text-navy text-base leading-relaxed mb-7">
-                Lo que te afecta está en la <Link href="/blog/ley-de-vivienda-alquiler" className="underline underline-offset-4 hover:text-cta">ley de vivienda y alquiler</Link>.
-              </p>
+              {mercadoCierre && (
+                <p className="font-sans text-navy text-base leading-relaxed mb-7">
+                  {mercadoCierre}
+                </p>
+              )}
               <a href="#contacto" className="btn-cta w-full sm:w-auto text-center text-sm">
                 Consulta si tu piso encaja →
               </a>
@@ -356,7 +375,6 @@ export default function LandingPropietario({
             <div className="grid grid-cols-2 gap-4">
               {[
                 ...(rentaMedia ? [{ v: rentaMedia, l: 'Renta media en la zona', color: 'text-navy', bg: 'bg-navy-50' }] : []),
-                ...(ocupacionMedia ? [{ v: ocupacionMedia, l: 'Tasa de ocupación media', color: 'text-emerald-600', bg: 'bg-emerald-50' }] : []),
                 { v: '< 24h',        l: 'Tiempo de respuesta',     color: 'text-cta',         bg: 'bg-cta-light' },
                 { v: '100%',         l: 'Pisos sin impagos',       color: 'text-emerald-600', bg: 'bg-emerald-50' },
               ].map(s => (
@@ -379,7 +397,7 @@ export default function LandingPropietario({
               {comparativaH2 ?? `Renttia frente a otras opciones en ${ciudad}`}
             </h2>
             <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed">
-              El alquiler tradicional te deja todo el riesgo a ti y un seguro de impago te cubre tarde y con condiciones. Con Renttia, el contrato es con nosotros y la renta llega cada mes.
+              {comparativaIntro ?? 'El alquiler tradicional te deja el riesgo a ti. Un seguro de impago llega tarde y con condiciones. Con Renttia, el contrato es con nosotros y la renta llega cada mes.'}
             </p>
           </div>
           <div className="overflow-x-auto rounded-[1.5rem] border border-navy/10 bg-white shadow-[0_8px_32px_rgba(18,52,98,0.08)]">
