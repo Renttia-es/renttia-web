@@ -47,7 +47,7 @@ export default function HuescaPage() {
         },
       ]}
       solucionH2="Lo llevamos desde cerca"
-      solucionTexto="No es una oficina que visita Huesca de vez en cuando. El piso lo tratamos como los que ya llevamos en Aragón: contrato con nosotros, renta el día 1, y tú fuera del día a día."
+      solucionTexto="No es una oficina que visita Huesca de vez en cuando. Nacimos en Jaca. El contrato es con nosotros, la renta entra el día 1 y el día a día del piso lo llevamos nosotros."
       ventajasCopy={[
         {
           titulo: 'Aunque lleve meses cerrado',

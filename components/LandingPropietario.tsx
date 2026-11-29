@@ -36,7 +36,7 @@ function getFaqs() {
     },
     {
       pregunta: '¿Cómo me garantizáis que cobraré mi alquiler todos los meses?',
-      respuesta: 'Tu contrato es con Renttia, no con un particular. Te pagamos el día estipulado, esté el piso ocupado o vacío. Si surge cualquier problema de impago con los residentes, lo asumimos nosotros. Tu renta está 100% garantizada.',
+      respuesta: 'Tu contrato es con Renttia, no con un particular. Te pagamos el día estipulado, esté el piso ocupado o vacío. Si surge cualquier problema de impago con los residentes, lo asumimos nosotros.',
     },
     {
       pregunta: '¿Qué pasa si un residente no paga?',
@@ -222,9 +222,15 @@ export default function LandingPropietario({
                 {eyebrow ?? `Tu inquilino perfecto · ${ciudad}`}
               </span>
               <h1 className="h1-hero text-white mb-4 sm:mb-5">{h1}</h1>
-              <p className="font-serif font-light text-white/85 text-lg sm:text-xl leading-relaxed mb-6 sm:mb-8">
+              <p className="font-serif font-light text-white/85 text-lg sm:text-xl leading-relaxed mb-6">
                 {heroSubtitulo}
               </p>
+              <dl className="mb-6 sm:mb-8 max-w-[11rem]">
+                <div className="glass-card-dark rounded-2xl px-4 py-4">
+                  <dd className="font-serif text-2xl sm:text-3xl font-semibold leading-none text-white">Día 1</dd>
+                  <dt className="font-sans text-xs text-white/75 mt-2">Entra la renta</dt>
+                </div>
+              </dl>
 
               {/* Trust bullets */}
               <ul className="space-y-2.5">
