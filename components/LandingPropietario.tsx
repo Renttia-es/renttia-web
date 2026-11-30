@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import ContactForm from './ContactForm'
+import Reveal from './Reveal'
 import StickyCtaBar from './StickyCtaBar'
 import Breadcrumbs from './Breadcrumbs'
 
@@ -162,6 +163,25 @@ const ventajas = [
   },
 ]
 
+// Estilos compartidos con la home, para que todas las páginas indexadas se vean iguales.
+const GOLD = '#F5C842'
+const GOLD_DARK = '#B8860B'
+const H2_CLARO = 'font-serif text-navy text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance]'
+const H2_OSCURO = 'font-serif text-white text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance]'
+
+function Check({ claro = false }: { claro?: boolean }) {
+  return (
+    <span
+      className="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full shrink-0"
+      style={{ backgroundColor: claro ? 'rgba(245,200,66,0.22)' : 'rgba(245,200,66,0.18)' }}
+    >
+      <svg className="w-3 h-3" style={{ color: claro ? GOLD_DARK : GOLD }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
+  )
+}
+
 export default function LandingPropietario({
   ciudad,
   slug,
@@ -169,7 +189,7 @@ export default function LandingPropietario({
   heroSubtitulo,
   dolorTexto,
   mercadoTexto,
-  heroImagen = 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=85',
+  heroImagen = '/hab-5.jpg',
   fuente,
   comparativaH2,
   comparativaIntro,
@@ -193,71 +213,71 @@ export default function LandingPropietario({
     'Acceso a las zonas comunes',
     'La puesta a punto, a nuestro cargo',
   ]
+  const ventajasFinal = ventajas.map((v, i) => ({
+    icon: v.icon,
+    titulo: ventajasCopy?.[i]?.titulo ?? v.titulo,
+    texto: ventajasCopy?.[i]?.texto ?? v.texto,
+  }))
 
   return (
     <>
       <StickyCtaBar ciudad={ciudad} />
 
-      {/* ── 1. HERO — navy con foto ────────────────────────────────── */}
-      <section className="relative z-[1] overflow-hidden min-h-[88vh] sm:min-h-[82vh] flex items-center -mt-16">
-        <div className="absolute inset-0">
-          <Image
-            src={heroImagen}
-            alt={`Habitación para la gestión de alquiler en ${ciudad}`}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover brightness-75"
-          />
-          <div className="absolute inset-0 bg-navy/70" />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-transparent to-navy/50" />
-        </div>
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-10 sm:pt-24 sm:pb-16 lg:pt-32 lg:pb-20 w-full">
-          <div className="mb-6">
+      {/* ═══ HERO — foto a pantalla completa, como la home ═══ */}
+      <section className="relative z-[1] -mt-16 min-h-[100svh] lg:min-h-[92vh] flex items-center overflow-hidden bg-navy">
+        <Image
+          src={heroImagen}
+          alt={`Habitación para la gestión de alquiler en ${ciudad}`}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover parallax-img"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/25 to-navy/50" />
+
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 lg:pt-28 lg:pb-16">
+          <div className="mb-6 fade-in">
             <Breadcrumbs items={[{ name: 'Gestión de alquileres con renta garantizada', href: '/' }, { name: `Gestión de alquiler en ${ciudad}`, href: `/gestion-alquiler-${slug}` }]} />
           </div>
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center">
             {/* Copy */}
             <div>
-              <span className="inline-block bg-white/10 border border-white/15 text-white/80 text-[0.65rem] font-sans font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mb-5">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-sans text-xs sm:text-sm font-medium text-white/90 fade-in backdrop-blur-sm">
+                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: GOLD }} />
                 {eyebrow ?? `Tu inquilino perfecto · ${ciudad}`}
-              </span>
-              <h1 className="h1-hero text-white mb-4 sm:mb-5">{h1}</h1>
-              <p className="font-serif font-light text-white/85 text-lg sm:text-xl leading-relaxed mb-6">
+              </p>
+              <h1 className="h1-hero text-white mt-6 [text-wrap:balance] fade-up">{h1}</h1>
+              <p className="font-sans text-white/90 text-lg sm:text-xl leading-relaxed mt-6 max-w-xl fade-up fade-up-delay-1">
                 {heroSubtitulo}
               </p>
-              <dl className="mb-6 sm:mb-8 max-w-[11rem]">
-                <div className="glass-card-dark rounded-2xl px-4 py-4">
-                  <dd className="font-serif text-2xl sm:text-3xl font-semibold leading-none text-white">Día 1</dd>
-                  <dt className="font-sans text-xs text-white/75 mt-2">Entra la renta</dt>
-                </div>
-              </dl>
 
-              {/* Trust bullets */}
-              <ul className="space-y-2.5">
-                {bulletsFinal.map(t => (
-                  <li key={t} className="flex items-center gap-3">
-                    <span className="w-5 h-5 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
-                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                    </span>
-                    <span className="font-sans text-white/80 text-sm">{t}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-5 fade-up fade-up-delay-2">
+                <dl className="glass-card-dark rounded-2xl px-5 py-4 shrink-0">
+                  <dd className="font-serif text-2xl sm:text-3xl font-semibold leading-none" style={{ color: GOLD }}>Día 1</dd>
+                  <dt className="font-sans text-xs text-white/75 mt-2">Entra la renta</dt>
+                </dl>
+                <ul className="space-y-2.5">
+                  {bulletsFinal.map(t => (
+                    <li key={t} className="flex items-start gap-3">
+                      <Check />
+                      <span className="font-sans text-white/85 text-sm sm:text-base">{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Formulario */}
             <div
               id="contacto"
-              className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7"
-              style={{ boxShadow: '0 0 0 1px rgba(18,52,98,0.10),0 8px 40px rgba(18,52,98,0.14)' }}
+              className="bg-white rounded-3xl p-6 sm:p-8 scroll-mt-24 fade-up fade-up-delay-3"
+              style={{ boxShadow: '0 0 0 1px rgba(18,52,98,0.10), 0 24px 60px rgba(0,0,0,0.28)' }}
             >
-              <h2 className="font-serif text-navy text-xl sm:text-2xl font-light mb-1">
+              <h2 className="font-serif text-navy text-2xl sm:text-3xl font-semibold tracking-tight leading-tight">
                 {formTitulo ?? `¿Encaja tu piso en ${ciudad}?`}
               </h2>
-              <p className="font-sans text-gray-500 text-sm mb-5">
+              <p className="font-sans text-slate-600 text-sm mt-1.5 mb-5">
                 {formTexto ?? 'Evaluamos tu piso sin coste. Respuesta en menos de 24 horas. Sin compromiso.'}
               </p>
               <ContactForm ciudad={slug} fuente={fuente ?? `landing-${slug}`} />
@@ -266,129 +286,166 @@ export default function LandingPropietario({
         </div>
       </section>
 
-      {/* ── 2. DOLOR — blanco ─────────────────────────────────────── */}
-      <section className="py-14 lg:py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto text-center mb-10 lg:mb-14">
+      {/* ═══ LO QUE TE PREOCUPA ═══ */}
+      <section className="fade-edges-navy">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-3xl mb-10 lg:mb-14">
             <span className="section-label">Lo que te preocupa</span>
-            <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
+            <h2 className={`${H2_CLARO} mt-1`}>
               {dolorH2 ?? 'Los tres miedos de cualquier propietario y cómo los resolvemos'}
             </h2>
-            <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed">
-              {dolorTexto}
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-3 gap-5">
+            <p className="font-sans text-slate-700 text-lg leading-relaxed mt-5 max-w-2xl">{dolorTexto}</p>
+          </Reveal>
+          <div className="grid sm:grid-cols-3 gap-4">
             {dolorPoints.map((d, i) => (
-              <div
-                key={d.titulo}
-                className={`group bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 hover:-translate-y-1 transition-transform duration-300 ${i % 2 === 0 ? 'sm:-translate-y-1.5' : 'sm:translate-y-1.5'}`}
-                style={{ boxShadow: '0 8px 32px rgba(18,52,98,0.10), 0 1px 4px rgba(18,52,98,0.06)', border: '1px solid rgba(18,52,98,0.07)' }}
-              >
-                <div className="w-11 h-11 rounded-xl bg-red-50 text-red-400 flex items-center justify-center mb-4 group-hover:bg-red-500 group-hover:text-white transition-all duration-300">
-                  {d.icon}
+              <Reveal key={d.titulo} delay={i * 70}>
+                <div className="h-full rounded-3xl border border-navy/10 bg-white p-6 sm:p-8 shadow-[0_8px_32px_rgba(18,52,98,0.06)]">
+                  <div className="w-11 h-11 rounded-2xl bg-navy text-white flex items-center justify-center mb-5">
+                    {d.icon}
+                  </div>
+                  <h3 className="font-serif text-navy text-xl sm:text-2xl font-semibold leading-snug [text-wrap:balance]">
+                    {dolores?.[i]?.titulo ?? d.titulo}
+                  </h3>
+                  <p className="font-sans text-slate-600 text-sm sm:text-base leading-relaxed mt-2">
+                    {dolores?.[i]?.texto ?? d.texto}
+                  </p>
                 </div>
-                <h3 className="font-serif text-navy text-lg font-normal mb-2">{dolores?.[i]?.titulo ?? d.titulo}</h3>
-                <p className="font-sans font-normal text-gray-500 text-sm leading-relaxed">{dolores?.[i]?.texto ?? d.texto}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── 3. SOLUCIÓN — navy con foto ───────────────────────────── */}
-      <section className="py-14 lg:py-24 bg-navy relative overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1400&q=80"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover opacity-[0.08]"
-          />
-          <div className="absolute inset-0 bg-navy/90" />
-        </div>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="text-center mb-10 sm:mb-14">
-            <span className="inline-block text-white/50 text-[0.65rem] font-sans font-semibold uppercase tracking-widest mb-3">
-              La diferencia Renttia
-            </span>
-            <h2 className="font-serif text-white text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
+      {/* ═══ BANDA CINEMATOGRÁFICA — cómo trabajamos ═══ */}
+      <section className="relative min-h-[70vh] overflow-hidden flex items-center py-24">
+        <Image
+          src="/hab-comun.jpg"
+          alt={`Zona común de un piso gestionado por Renttia en ${ciudad}`}
+          fill
+          sizes="100vw"
+          className="object-cover parallax-img"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/65 to-navy/35" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[148px] bg-gradient-to-b from-navy to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[148px] bg-gradient-to-t from-navy to-transparent" />
+        <Reveal className="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="section-label" style={{ color: GOLD }}>La diferencia Renttia</span>
+            <h2 className={`${H2_OSCURO} lg:text-6xl mt-1`}>
               {solucionH2 ?? `Cómo trabajamos en ${ciudad}`}
             </h2>
-            <p className="font-serif font-light text-white/75 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+            <p className="font-sans text-white/90 text-lg leading-relaxed mt-5 max-w-xl">
               {solucionTexto ?? 'Firmamos el contrato contigo y pasamos a ser tu inquilino. La renta entra el día 1 y el día a día del piso lo llevamos nosotros.'}
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {ventajas.map((v, i) => (
-              <div
-                key={v.titulo}
-                className={`bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex gap-4 items-start hover:-translate-y-1 transition-transform duration-300 ${i % 2 === 0 ? 'sm:-translate-y-1.5' : 'sm:translate-y-1.5'}`}
-                style={{ boxShadow: '0 10px 40px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.12)' }}
-              >
-                <div className="w-11 h-11 rounded-xl bg-cta-light flex items-center justify-center text-cta shrink-0">
-                  {v.icon}
-                </div>
-                <div>
-                  <h3 className="font-serif text-navy text-base font-normal mb-1.5">{ventajasCopy?.[i]?.titulo ?? v.titulo}</h3>
-                  <p className="font-sans font-normal text-gray-500 text-sm leading-relaxed">{ventajasCopy?.[i]?.texto ?? v.texto}</p>
-                </div>
-              </div>
-            ))}
+        </Reveal>
+      </section>
+
+      {/* ═══ BENTO — qué incluye ═══ */}
+      <section className="fade-edges-navy">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {/* Foto */}
+            <Reveal className="sm:col-span-2 lg:col-span-1 lg:row-span-2 rounded-3xl overflow-hidden">
+              <figure className="group relative h-full min-h-[280px] lg:min-h-[440px] overflow-hidden rounded-3xl">
+                <Image src="/hab-4.jpg" alt={`Habitación puesta a punto por Renttia en ${ciudad}`} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/10 to-transparent" />
+                <figcaption className="absolute left-4 bottom-4 bg-white/95 text-navy font-sans text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
+                  Así queda tu piso
+                </figcaption>
+              </figure>
+            </Reveal>
+
+            {ventajasFinal.map((v, i) => {
+              const destacada = i === 0
+              return (
+                <Reveal key={v.titulo} delay={(i % 3) * 60} className={i === ventajasFinal.length - 1 ? 'lg:col-span-2' : ''}>
+                  <div
+                    className={`h-full rounded-3xl p-6 sm:p-7 flex flex-col gap-4 ${
+                      destacada
+                        ? 'bg-navy'
+                        : i % 2 === 1
+                          ? 'border border-navy/10 bg-cream'
+                          : 'border border-navy/10 bg-white shadow-[0_8px_32px_rgba(18,52,98,0.06)]'
+                    }`}
+                    style={destacada ? { backgroundImage: 'radial-gradient(ellipse at 100% 0%, rgba(245,200,66,0.18), transparent 60%)' } : undefined}
+                  >
+                    <div
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+                      style={destacada
+                        ? { backgroundColor: 'rgba(245,200,66,0.18)', color: GOLD }
+                        : { backgroundColor: 'rgba(245,200,66,0.22)', color: GOLD_DARK }}
+                    >
+                      {v.icon}
+                    </div>
+                    <div>
+                      <h3 className={`font-serif text-xl sm:text-2xl font-semibold leading-snug [text-wrap:balance] ${destacada ? 'text-white' : 'text-navy'}`}>
+                        {v.titulo}
+                      </h3>
+                      <p className={`font-sans text-sm sm:text-base leading-relaxed mt-2 ${destacada ? 'text-white/80' : 'text-slate-600'}`}>
+                        {v.texto}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              )
+            })}
           </div>
         </div>
       </section>
 
-      {/* ── 4. MERCADO LOCAL — blanco ─────────────────────────────── */}
-      <section className="py-14 lg:py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="section-label">Mercado local</span>
-            <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
-              {mercadoH2 ?? `El alquiler en ${ciudad}`}
-            </h2>
-            <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed mb-4">
-              {mercadoTexto}
-            </p>
+      {/* ═══ MERCADO LOCAL — banda navy con foto ═══ */}
+      <section className="bg-navy py-16 sm:py-24 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-16 items-center">
+          <Reveal>
+            <span className="section-label" style={{ color: GOLD }}>Mercado local</span>
+            <h2 className={`${H2_OSCURO} mt-1`}>{mercadoH2 ?? `El alquiler en ${ciudad}`}</h2>
+            <p className="font-sans text-white/85 text-lg leading-relaxed mt-5">{mercadoTexto}</p>
             {mercadoCierre && (
-              <p className="font-sans text-navy text-base leading-relaxed mb-4">
-                {mercadoCierre}
-              </p>
+              <p className="font-sans text-white/85 text-base leading-relaxed mt-4">{mercadoCierre}</p>
             )}
-            <p className="font-sans text-navy text-base leading-relaxed mb-7">
+            <p className="font-sans text-white/85 text-base leading-relaxed mt-4">
               Antes de decidir, lee la{' '}
-              <Link href="/blog/ley-de-vivienda-alquiler" className="underline underline-offset-4 decoration-navy/30 hover:text-cta">
+              <Link href="/blog/ley-de-vivienda-alquiler" className="underline underline-offset-4 decoration-white/40 hover:text-white">
                 ley de vivienda y alquiler
               </Link>
               .
             </p>
-            <a href="#contacto" className="btn-cta w-full sm:w-auto text-center text-sm">
+            <a href="#contacto" className="btn-cta-gold w-full sm:w-auto mt-8">
               Consulta si tu piso encaja →
             </a>
-          </div>
+          </Reveal>
+          <Reveal delay={120} className="reveal-clip">
+            <div className="relative w-full aspect-[4/3] lg:aspect-[4/5] max-h-[70vh] rounded-3xl overflow-hidden ring-1 ring-white/10">
+              <Image src="/hab-escritorio.jpg" alt={`Habitación con zona de estudio en un piso de Renttia en ${ciudad}`} fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* ── 4b. COMPARATIVA — Renttia frente a otras opciones ───────── */}
-      <section className="py-14 lg:py-24 bg-cream">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-10 lg:mb-12">
+      {/* ═══ COMPARATIVA ═══ */}
+      <section className="fade-top-navy pb-12 sm:pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-3xl mb-10 lg:mb-12">
             <span className="section-label">Comparativa</span>
-            <h2 className="font-serif text-navy text-2xl sm:text-3xl lg:text-4xl font-light mb-4">
+            <h2 className={`${H2_CLARO} mt-1`}>
               {comparativaH2 ?? `Renttia frente a otras opciones en ${ciudad}`}
             </h2>
-            <p className="font-serif font-light text-gray-500 text-base sm:text-lg leading-relaxed">
+            <p className="font-sans text-slate-700 text-lg leading-relaxed mt-5">
               {comparativaIntro ?? 'El alquiler tradicional te deja el riesgo a ti. Un seguro de impago llega tarde y con condiciones. Con Renttia, el contrato es con nosotros y la renta llega cada mes.'}
             </p>
-          </div>
-          <div className="overflow-x-auto rounded-[1.5rem] border border-navy/10 bg-white shadow-[0_8px_32px_rgba(18,52,98,0.08)]">
-            <table className="w-full min-w-[640px] border-collapse text-left">
+          </Reveal>
+          <Reveal className="overflow-x-auto rounded-[1.5rem] border border-navy/10 bg-white shadow-[0_8px_32px_rgba(18,52,98,0.08)]">
+            <table className="w-full min-w-[680px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-navy/10">
                   <th className="font-sans text-xs font-bold uppercase tracking-widest text-navy/50 p-4 sm:p-5">Qué comparar</th>
                   {comparativa.columnas.map((col, i) => (
-                    <th key={col} className={`font-serif text-base sm:text-lg font-normal p-4 sm:p-5 ${i === 2 ? 'text-navy bg-cta-light/40' : 'text-navy/70'}`}>
+                    <th
+                      key={col}
+                      className={`font-serif text-base sm:text-lg font-semibold p-4 sm:p-5 ${i === 2 ? 'text-navy' : 'text-navy/60'}`}
+                      style={i === 2 ? { backgroundColor: GOLD } : undefined}
+                    >
                       {col}
                     </th>
                   ))}
@@ -396,67 +453,57 @@ export default function LandingPropietario({
               </thead>
               <tbody>
                 {comparativa.filas.map((f, i) => (
-                  <tr key={f.criterio} className={i % 2 === 1 ? 'bg-navy-50/40' : ''}>
+                  <tr key={f.criterio} className={i % 2 === 1 ? 'bg-cream' : ''}>
                     <th scope="row" className="font-sans text-sm font-semibold text-navy p-4 sm:p-5 align-top">{f.criterio}</th>
-                    <td className="font-sans text-sm text-gray-500 leading-relaxed p-4 sm:p-5 align-top">{f.tradicional}</td>
-                    <td className="font-sans text-sm text-gray-500 leading-relaxed p-4 sm:p-5 align-top">{f.seguro}</td>
-                    <td className="font-sans text-sm text-navy font-medium leading-relaxed p-4 sm:p-5 align-top bg-cta-light/40">{f.renttia}</td>
+                    <td className="font-sans text-sm text-slate-500 leading-relaxed p-4 sm:p-5 align-top">{f.tradicional}</td>
+                    <td className="font-sans text-sm text-slate-500 leading-relaxed p-4 sm:p-5 align-top">{f.seguro}</td>
+                    <td className="font-sans text-sm text-navy font-medium leading-relaxed p-4 sm:p-5 align-top" style={{ backgroundColor: 'rgba(245,200,66,0.14)' }}>{f.renttia}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
-          <div className="mt-8">
-            <a href="#contacto" className="btn-cta text-sm">Consulta si tu piso encaja →</a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* ── 5. FAQs — navy con foto ───────────────────────────────── */}
-      <section className="py-14 lg:py-24 bg-navy relative overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1400&q=80"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover opacity-[0.06]"
-          />
-          <div className="absolute inset-0 bg-navy/92" />
-        </div>
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="text-center mb-10 sm:mb-12">
-            <span className="inline-block text-white/50 text-[0.65rem] font-sans font-semibold uppercase tracking-widest mb-3">
-              Preguntas frecuentes
-            </span>
-            <h2 className="font-serif text-white text-2xl sm:text-3xl lg:text-4xl font-light">
+      {/* ═══ FAQ ═══ */}
+      <section className="fade-bottom-navy pt-8 sm:pt-12">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="mb-10 sm:mb-12">
+            <span className="section-label">Preguntas frecuentes</span>
+            <h2 className={`${H2_CLARO} mt-1`}>
               Preguntas frecuentes de propietarios en {ciudad}
             </h2>
-          </div>
-          <div className="bg-white/5 border border-white/10 rounded-2xl sm:rounded-3xl px-5 sm:px-8 py-2 backdrop-blur-sm">
+          </Reveal>
+          <Reveal className="border border-navy/10 rounded-2xl sm:rounded-3xl px-5 sm:px-8 py-2 bg-white/60">
             {faqs.map((faq, i) => (
-              <details
-                key={i}
-                className="group border-b border-white/15 last:border-0"
-              >
+              <details key={i} className="group border-b border-navy/10 last:border-0">
                 <summary className="flex items-center justify-between py-5 cursor-pointer list-none gap-4">
-                  <span className="font-serif text-white text-base sm:text-lg font-light">{faq.pregunta}</span>
-                  <svg
-                    className="w-4 h-4 text-white/40 shrink-0 group-open:rotate-180 transition-transform duration-200"
-                    fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
-                  >
+                  <span className="font-serif text-navy text-base sm:text-lg font-semibold">{faq.pregunta}</span>
+                  <svg className="w-4 h-4 text-navy/40 shrink-0 group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </summary>
-                <p className="font-serif font-light text-white/75 text-base leading-relaxed pb-5 pr-6">
-                  {faq.respuesta}
-                </p>
+                <p className="font-sans text-slate-700 text-base leading-relaxed pb-5 pr-6">{faq.respuesta}</p>
               </details>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
+      {/* ═══ CIERRE ═══ */}
+      <section className="bg-navy py-20 sm:py-28 relative overflow-hidden">
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[50rem] h-[50rem] rounded-full" style={{ background: 'radial-gradient(circle, rgba(245,200,66,0.12), transparent 60%)' }} />
+        <Reveal className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <p className="font-serif text-white text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance]">
+            Tu piso en {ciudad}, <span className="serif-italic" style={{ color: GOLD }}>la renta el día 1</span>
+          </p>
+          <p className="font-sans text-white/85 text-lg mt-6">Valoración gratuita. Respuesta en 24 horas. Sin compromiso.</p>
+          <div className="mt-8 flex justify-center">
+            <a href="#contacto" className="btn-cta-gold">Solicitar valoración gratuita</a>
+          </div>
+        </Reveal>
+      </section>
     </>
   )
 }

@@ -20,7 +20,7 @@ export default function StickyCtaBar({ ciudad }: { ciudad: string }) {
       <div className="bg-white border-t border-navy/10 shadow-2xl">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
           <div className="hidden sm:block">
-            <p className="font-serif text-navy text-base font-light leading-tight">
+            <p className="font-serif text-navy text-lg font-semibold leading-tight">
               ¿Tienes un piso en {ciudad}? Solicita valoración gratuita.
             </p>
             <p className="font-sans text-gray-400 text-xs mt-0.5">
