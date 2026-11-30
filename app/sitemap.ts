@@ -52,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Todos los posts publicados, con su fecha real ─────────────
     ...articulos.map((art) => ({
       url: `${SITE_URL}/blog/${art.slug}`,
-      lastModified: parseFecha(art.fecha),
+      lastModified: parseFecha(art.actualizado ?? art.fecha),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),

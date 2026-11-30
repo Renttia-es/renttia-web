@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import ReviewsTicker from '@/components/ReviewsTicker'
 import CTAButton from '@/components/CTAButton'
 import Reveal from '@/components/Reveal'
-import CountUp from '@/components/CountUp'
 import ScrollyFunciona from '@/components/ScrollyFunciona'
 import { SITE_URL } from '@/lib/site'
 
@@ -30,21 +28,18 @@ const ciudadesPropietarios = [
   {
     ciudad: 'Zaragoza', slug: 'gestion-alquiler-zaragoza',
     descripcion: 'Gestión de pisos compartidos premium en el corazón de Zaragoza. Renta garantizada y cero preocupaciones.',
-    pisos: 3, ocupacion: '94%',
     imagen: '/hab-comun.jpg',
     titulo: 'Gestión y supervisión de viviendas en Zaragoza',
   },
   {
     ciudad: 'Huesca', slug: 'gestion-alquiler-huesca',
     descripcion: 'Pioneros en gestión de pisos compartidos en Huesca. Mercado con alta demanda y poca oferta.',
-    pisos: 9, ocupacion: '89%',
     imagen: '/hab-4.jpg',
     titulo: 'Cobertura y protección para propietarios en Huesca',
   },
   {
     ciudad: 'Logroño', slug: 'gestion-alquiler-logrono',
     descripcion: 'Nueva ciudad en expansión. Alta demanda de alquiler compartido y poca oferta de calidad gestionada.',
-    pisos: 0, ocupacion: '—',
     imagen: '/hab-escritorio.jpg',
     titulo: 'Nueva ciudad: gestión de pisos compartidos en Logroño',
   },
@@ -52,16 +47,16 @@ const ciudadesPropietarios = [
 
 const razones = [
   {
-    t: 'Cobro puntual de la renta del 1 al 5 de cada mes',
-    d: 'Sin esperas. La renta llega a su cuenta en los primeros días del mes, siempre.',
+    t: 'Cobras del 1 al 5 de cada mes',
+    d: 'Desde el primer mes de contrato, aunque una habitación esté vacía o un inquilino se retrase.',
   },
   {
     t: 'Sin llamadas de inquilinos',
-    d: 'Renttia es su único interlocutor. Averías, incidencias, rotaciones. Usted no recibe ninguna llamada.',
+    d: 'Renttia es tu único interlocutor. Averías, incidencias y cambios de inquilino los llevamos nosotros.',
   },
   {
     t: 'Piso devuelto en perfecto estado',
-    d: 'Lo ponemos a punto antes de empezar, sin coste para usted. Lo mantenemos durante el contrato. Se lo devolvemos igual o mejor.',
+    d: 'Lo ponemos a punto antes de empezar, sin coste para ti, y lo mantenemos durante el contrato. Te lo devolvemos igual o mejor, con el desgaste normal del uso.',
   },
 ]
 
@@ -72,45 +67,30 @@ const fotos = [
   { src: '/hab-comun.jpg', alt: 'Zona común del piso compartido', label: 'Zonas comunes', clase: 'lg:col-span-2 min-h-[220px]' },
 ]
 
-// Comparativa cualitativa (sin cifras): alquiler tradicional vs seguro de impago vs Renttia.
+// Comparativa del plan SEO: tres formas de alquilar tu piso.
 const comparativa = {
-  columnas: ['Alquiler tradicional', 'Seguro de impago', 'Renttia'],
+  columnas: ['Alquilas tú a un particular', 'Seguro de impago', 'Renttia'],
   filas: [
-    { criterio: 'Quién te paga la renta', tradicional: 'El inquilino, cuando puede y quiere', seguro: 'El inquilino; la aseguradora solo tras meses de impago y trámites', renttia: 'Renttia, como empresa, cada mes' },
-    { criterio: 'Riesgo de impago', tradicional: 'Lo asumes tú', seguro: 'Cubierto en parte y con un límite de meses', renttia: 'Lo asumimos nosotros por completo' },
-    { criterio: 'Inquiokupación', tradicional: 'Posible y difícil de resolver', seguro: 'No la evita; solo cubre rentas hasta cierto punto', renttia: 'Imposible: tenemos acceso permanente a la vivienda' },
-    { criterio: 'Gestión de inquilinos y averías', tradicional: 'Tuya o de una inmobiliaria con comisión', seguro: 'Tuya', renttia: 'Nuestra: tú no recibes llamadas' },
-    { criterio: 'Puesta a punto del piso', tradicional: 'A tu cargo', seguro: 'A tu cargo', renttia: 'A nuestro cargo, antes de entrar' },
-    { criterio: 'Requisitos al inquilino (nóminas, avales)', tradicional: 'Los valoras tú', seguro: 'Scoring estricto; muchos inquilinos no lo pasan', renttia: 'Ninguno para ti: el contrato es con nosotros' },
-    { criterio: 'Comisiones para el propietario', tradicional: 'Según la inmobiliaria', seguro: 'Prima anual del seguro', renttia: 'Ninguna: cobras la renta íntegra' },
+    { criterio: 'Quién firma contigo', tradicional: 'Un inquilino particular', seguro: 'Un inquilino particular', renttia: 'Renttia, una empresa' },
+    { criterio: 'Si no paga', tradicional: 'Reclamas tú y vas a juicio', seguro: 'Cobras tras la franquicia y hasta el límite de la póliza', renttia: 'Renttia te paga igual, del día 1 al 5' },
+    { criterio: 'Si el piso queda vacío', tradicional: 'No cobras', seguro: 'No cobras', renttia: 'Cobras igual' },
+    { criterio: 'Llamadas y averías', tradicional: 'Las atiendes tú', seguro: 'Las atiendes tú', renttia: 'Las atiende Renttia' },
+    { criterio: 'Requisitos', tradicional: 'Los que pidas', seguro: 'El inquilino debe pasar el estudio de la aseguradora', renttia: 'Sin estudio de solvencia ni avales' },
+    { criterio: 'Coste para ti', tradicional: 'Tu tiempo', seguro: 'La prima del seguro', renttia: 'Sin coste' },
   ],
 }
 
+// Preguntas frecuentes del plan SEO (visibles, sin código FAQPage).
 const faqsHome = [
-  {
-    pregunta: '¿Qué es la gestión de alquileres de Renttia y en qué se diferencia de una inmobiliaria?',
-    respuesta: 'No somos una agencia que busca inquilinos y te cobra una comisión: nos convertimos en tu inquilino. Firmamos el contrato contigo como empresa, te pagamos la renta cada mes y gestionamos el piso de principio a fin.',
-  },
-  {
-    pregunta: '¿Cómo garantizáis que cobraré mi alquiler cada mes?',
-    respuesta: 'Tu contrato es con Renttia, no con un particular. Te pagamos el día acordado, esté el piso ocupado o vacío. Si surge un impago con los residentes, lo asumimos nosotros.',
-  },
-  {
-    pregunta: '¿Tiene algún coste o comisión para el propietario?',
-    respuesta: 'No cobramos comisiones de gestión ni cuotas al propietario. Recibes íntegra en tu cuenta la renta pactada en el contrato.',
-  },
-  {
-    pregunta: '¿Quién se encarga de las averías y el mantenimiento?',
-    respuesta: 'Nosotros. Gestionamos el mantenimiento ordinario, las reparaciones por uso y la relación con los residentes. Tú no recibes llamadas.',
-  },
-  {
-    pregunta: '¿En qué ciudades gestionáis alquileres?',
-    respuesta: 'Trabajamos en Zaragoza, Huesca y Logroño.',
-  },
-  {
-    pregunta: '¿Cómo recupero mi piso al terminar el contrato?',
-    respuesta: 'Te devolvemos las llaves con el piso en el mismo estado —o mejor— en el que nos lo entregaste, limpio y listo.',
-  },
+  { pregunta: '¿Qué es exactamente lo que hace Renttia?', respuesta: 'Firmamos un contrato de alquiler contigo, te pagamos la renta pactada cada mes y nos encargamos del resto: preparar el piso, buscar inquilinos, cobrarles, atender averías y gestionar el papeleo.' },
+  { pregunta: '¿Cuándo cobro?', respuesta: 'Entre el día 1 y el 5 de cada mes, desde el primer mes de contrato. Cobras aunque una habitación esté vacía o un inquilino se retrase.' },
+  { pregunta: '¿Quién vive en mi piso?', respuesta: 'Inquilinos que elige y gestiona Renttia, sobre todo estudiantes y profesionales en habitaciones individuales o de pareja. Tú tienes un único interlocutor: Renttia.' },
+  { pregunta: '¿Qué pasa si un inquilino deja de pagar o no se va?', respuesta: 'Tu renta no cambia: tu contrato es con Renttia y somos nosotros quienes reclamamos al inquilino. Al terminar, si así lo acordamos, te devolvemos el piso vacío.' },
+  { pregunta: '¿Tengo que pagar la reforma o los muebles?', respuesta: 'No. Pintura, decoración, mobiliario, wifi y suministros corren a nuestro cargo. Al terminar, tú eliges: te quedas los muebles o nos los llevamos.' },
+  { pregunta: '¿En qué estado me devolvéis el piso?', respuesta: 'En el mismo estado o mejor que cuando lo recibimos, con el desgaste normal del uso.' },
+  { pregunta: '¿Qué pisos aceptáis?', respuesta: 'Pisos de 3 habitaciones más salón como mínimo, en Zaragoza, Huesca o Logroño capital. Si el piso necesita una reforma grande, te proponemos el contrato de explotación.' },
+  { pregunta: '¿Cuánto dura el contrato?', respuesta: 'Entre 5 y 10 años. Al terminar se renueva solo por periodos de un año, salvo que una de las partes avise antes.' },
+  { pregunta: '¿Cuánto tardáis en darme una cifra?', respuesta: 'La valoración es gratuita y te respondemos en 24 horas.' },
 ]
 
 const mesesCobro = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio']
@@ -145,7 +125,7 @@ export default function HomePage() {
               Gestión de alquileres con renta <span className="serif-italic" style={{ color: '#F5C842' }}>garantizada</span>
             </h1>
             <p className="font-sans text-white/90 text-lg sm:text-xl leading-relaxed mt-6 max-w-xl fade-up fade-up-delay-1">
-              Somos el inquilino perfecto: firmamos el contrato contigo, cobras el día 1 de cada mes y nos ocupamos de todo —puesta a punto, inquilinos e incidencias—.
+              Somos el inquilino perfecto: firmamos el contrato contigo, cobras del 1 al 5 de cada mes y nos ocupamos de todo —puesta a punto, inquilinos e incidencias—.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 fade-up fade-up-delay-2">
               <CTAButton texto="Solicitar valoración gratuita" className="btn-cta-gold w-full sm:w-auto" />
@@ -153,9 +133,9 @@ export default function HomePage() {
             </div>
             <dl className="mt-8 lg:mt-12 grid grid-cols-3 gap-2 sm:gap-3 max-w-xl fade-up fade-up-delay-3">
               {[
-                { k: 'Impagos en 1 año', v: '0 €', gold: false },
-                { k: 'Ocupación media', v: '93%', gold: true },
-                { k: 'Entra la renta', v: 'Día 1', gold: false },
+                { k: 'Cobras cada mes', v: 'Del 1 al 5', gold: true },
+                { k: 'Coste para ti', v: '0 €', gold: false },
+                { k: 'De contrato', v: '5-10 años', gold: false },
               ].map(s => (
                 <div key={s.k} className="glass-card-dark rounded-2xl px-4 py-4">
                   <dd className="font-serif text-2xl sm:text-3xl font-semibold leading-none" style={s.gold ? { color: '#F5C842' } : { color: '#fff' }}>{s.v}</dd>
@@ -175,7 +155,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══ MÓDULO DINÁMICO — Tu renta, cada día 1 ═══ */}
+      {/* ═══ MÓDULO DINÁMICO — Tu renta, cada mes ═══ */}
       <section className="fade-edges-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-16 items-center">
           <Reveal>
@@ -184,7 +164,7 @@ export default function HomePage() {
               Cobra cada mes sin impagos, sin llamadas y sin papeleo
             </h2>
             <p className="font-sans text-slate-700 text-lg leading-relaxed mt-5 max-w-xl">
-              Tu contrato es con Renttia, no con un particular. Te pagamos puntualmente, esté el piso lleno o vacío, y el riesgo de impago lo asumimos nosotros.
+              Tu contrato es con Renttia, no con un particular. Te pagamos la renta pactada cada mes, esté el piso lleno o vacío, y si un inquilino no paga, lo reclamamos nosotros.
             </p>
             <ul className="mt-8 space-y-4">
               {razones.map(r => (
@@ -211,7 +191,7 @@ export default function HomePage() {
                   <p className="font-sans text-xs font-semibold text-slate-500">Resumen de tu renta</p>
                   <p className="font-serif text-navy text-xl font-semibold mt-0.5">Cobro puntual, mes a mes</p>
                 </div>
-                <span className="font-sans text-xs font-bold text-navy px-3 py-1.5 rounded-full" style={{ backgroundColor: 'rgba(245,200,66,0.25)' }}>93% ocupación</span>
+                <span className="font-sans text-xs font-bold text-navy px-3 py-1.5 rounded-full" style={{ backgroundColor: 'rgba(245,200,66,0.25)' }}>Renta íntegra</span>
               </div>
               <ul className="mt-5 space-y-2.5">
                 {mesesCobro.map(mes => (
@@ -224,7 +204,7 @@ export default function HomePage() {
                       </span>
                       {mes}
                     </span>
-                    <span className="font-sans text-xs font-semibold text-slate-500">Cobrado · Día 1</span>
+                    <span className="font-sans text-xs font-semibold text-slate-500">Cobrado</span>
                   </li>
                 ))}
               </ul>
@@ -252,11 +232,11 @@ export default function HomePage() {
         <Reveal className="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="section-label" style={{ color: '#F5C842' }}>Cero preocupaciones</span>
-            <h2 className="font-serif text-white text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance] mt-1">
+            <p className="font-serif text-white text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance] mt-1">
               Máxima tranquilidad frente a la inquiokupación
-            </h2>
+            </p>
             <p className="font-sans text-white/90 text-lg leading-relaxed mt-5 max-w-xl">
-              Firmas tu contrato de alquiler con Renttia, no con el inquilino. Te olvidas de cualquier preocupación y recibes tu renta <span className="serif-italic" style={{ color: '#F5C842' }}>el día uno</span>.
+              Firmas tu contrato de alquiler con Renttia, no con el inquilino. Si el inquilino deja de pagar o no se va, lo resolvemos nosotros y tú sigues <span className="serif-italic" style={{ color: '#F5C842' }}>cobrando cada mes</span>.
             </p>
           </div>
         </Reveal>
@@ -285,21 +265,21 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            {/* 0 € impagos */}
+            {/* 0 € comisiones */}
             <Reveal delay={60}>
               <div className="rounded-3xl bg-navy p-6 sm:p-8 flex flex-col gap-4 lg:h-full lg:min-h-[200px] lg:justify-between" style={{ backgroundImage: 'radial-gradient(ellipse at 100% 0%, rgba(245,200,66,0.18), transparent 60%)' }}>
-                <p className="font-sans text-sm font-medium text-white/70">Impagos en 1 año</p>
+                <p className="font-sans text-sm font-medium text-white/70">Comisiones para ti</p>
                 <p className="font-serif text-white text-5xl sm:text-6xl font-semibold leading-none">0 €</p>
-                <p className="font-sans text-white/80 text-sm">El riesgo lo asumimos nosotros, no tú.</p>
+                <p className="font-sans text-white/80 text-sm">Cobras íntegra la renta pactada en el contrato.</p>
               </div>
             </Reveal>
 
-            {/* 93% ocupación */}
+            {/* Duración del contrato */}
             <Reveal delay={120}>
               <div className="rounded-3xl border border-navy/10 bg-cream p-6 sm:p-8 flex flex-col gap-4 lg:h-full lg:min-h-[200px] lg:justify-between">
-                <p className="font-sans text-sm font-medium text-slate-500">Ocupación media</p>
-                <CountUp end={93} suffix="%" className="font-serif text-5xl sm:text-6xl font-semibold leading-none" style={{ color: '#B8860B' }} />
-                <p className="font-sans text-slate-600 text-sm">Nuestros pisos se alquilan y se mantienen llenos.</p>
+                <p className="font-sans text-sm font-medium text-slate-500">Duración del contrato</p>
+                <p className="font-serif text-5xl sm:text-6xl font-semibold leading-none" style={{ color: '#B8860B' }}>5-10 años</p>
+                <p className="font-sans text-slate-600 text-sm">Al terminar, te devolvemos el piso igual o mejor.</p>
               </div>
             </Reveal>
 
@@ -368,7 +348,7 @@ export default function HomePage() {
               Renttia frente al alquiler tradicional y al seguro de impago
             </h2>
             <p className="font-sans text-white/80 text-lg leading-relaxed mt-5">
-              Un seguro de impago te cubre tarde y con condiciones; el alquiler tradicional te deja todo el riesgo a ti. Con Renttia, el contrato es con nosotros y la renta llega cada mes.
+              Hay tres formas de alquilar tu piso. Esto es lo que cambia en cada una.
             </p>
           </Reveal>
           <Reveal className="overflow-x-auto rounded-[1.5rem] border border-white/10 bg-white/[0.03]">
@@ -398,10 +378,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ReviewsTicker />
-
       {/* ═══ FAQ ═══ */}
-      <section className="fade-bottom-navy pt-16 sm:pt-24">
+      <section className="fade-edges-navy">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="mb-10 sm:mb-12">
             <span className="section-label">Preguntas frecuentes</span>
@@ -436,9 +414,9 @@ export default function HomePage() {
       <section className="bg-navy py-20 sm:py-28 relative overflow-hidden">
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[50rem] h-[50rem] rounded-full" style={{ background: 'radial-gradient(circle, rgba(245,200,66,0.12), transparent 60%)' }} />
         <Reveal className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="font-serif text-white text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance]">
+          <p className="font-serif text-white text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance]">
             Disfruta de una renta garantizada, <span className="serif-italic" style={{ color: '#F5C842' }}>sin llamadas y sin preocupaciones</span>
-          </h2>
+          </p>
           <p className="font-sans text-white/85 text-lg mt-6">Valoración gratuita. Respuesta en 24 horas. Sin compromiso.</p>
           <div className="mt-8 flex justify-center">
             <CTAButton texto="Solicitar valoración gratuita" className="btn-cta-gold" />

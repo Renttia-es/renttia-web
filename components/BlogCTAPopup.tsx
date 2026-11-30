@@ -39,9 +39,9 @@ export default function BlogCTAPopup() {
           <span className="font-sans text-[0.65rem] font-semibold uppercase tracking-widest text-white/40 mb-3 block">
             Tu inquilino perfecto
           </span>
-          <h2 className="font-serif text-white text-2xl sm:text-3xl font-semibold tracking-tight mb-3 leading-snug">
-            ¿Tienes un piso en Zaragoza o Huesca?
-          </h2>
+          <p className="font-serif text-white text-2xl sm:text-3xl font-semibold tracking-tight mb-3 leading-snug">
+            Cuéntanos tu piso y te llamamos
+          </p>
           <p className="font-sans text-white/60 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
             Cuéntanos tu caso y te decimos en menos de 24 horas si tu piso encaja con nuestro modelo. Sin compromiso y sin coste.
           </p>
