@@ -20,6 +20,7 @@ export default function HuescaPage() {
     <LandingPropietario
       ciudad="Huesca"
       slug="huesca"
+      heroImagen="/hab-3.jpg"
       eyebrow="Huesca · desde Jaca, no de paso"
       h1="Gestión de alquiler en Huesca con renta garantizada"
       heroSubtitulo="Muchos llevan meses sin abrirse o vienen de una herencia. Nacimos en Jaca. Lo vemos, lo ponemos al día si hace falta y firmamos nosotros."

@@ -51,12 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-const categoriaColor: Record<string, string> = {
-  'Guías para propietarios': 'bg-cta-light text-cta',
-  'Legal y fiscal':          'bg-amber-50 text-amber-700',
-  'Mercado inmobiliario':    'bg-emerald-50 text-emerald-700',
-  'Gestión inmobiliaria':    'bg-purple-50 text-purple-700',
-}
+// Mismo chip para todas las categorías, con el dorado de la home.
+const chipCategoria = 'bg-[#F5C842]/25 text-navy'
 
 function slugifyH2(texto: string) {
   return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -95,10 +91,11 @@ export default async function ArticuloPage({ params }: Props) {
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <section className="bg-navy relative overflow-hidden -mt-16 z-[1]">
         <div className="absolute inset-0">
-          <Image src={art.imagen} alt="" fill sizes="100vw" className="object-cover opacity-20" />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy/75 via-navy/88 to-navy" />
+          <Image src={art.imagen} alt="" fill sizes="100vw" className="object-cover opacity-40 parallax-img" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/50" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-navy/60" />
         </div>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-[96px] pb-12 lg:pb-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-28 pb-14 lg:pt-32 lg:pb-20">
           {/* Migas de pan */}
           <div className="mb-5">
             <Breadcrumbs items={[{ name: 'Inicio', href: '/' }, { name: 'Blog', href: '/blog' }, { name: art.titulo, href: `/blog/${art.slug}` }]} />
@@ -114,15 +111,16 @@ export default async function ArticuloPage({ params }: Props) {
           </div>
           {/* Categoría */}
           <div className="mb-4">
-            <span className={`inline-block text-[0.65rem] font-sans font-semibold uppercase tracking-widest px-3 py-1 rounded-full ${categoriaColor[art.categoria] ?? 'bg-white/10 text-white/60'}`}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-sans text-xs font-medium text-white/90 backdrop-blur-sm">
+              <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#F5C842' }} />
               {art.categoria}
             </span>
           </div>
           {/* H1 — keyword principal */}
-          <h1 className="font-serif text-white text-2xl sm:text-3xl lg:text-[2rem] font-light leading-snug mb-5 max-w-3xl">
+          <h1 className="font-serif text-white text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08] mb-5 max-w-4xl [text-wrap:balance]">
             {art.titulo}
           </h1>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-sans text-white/45">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-sans text-white/70">
             <time dateTime={fechaIso.slice(0, 10)}>Publicado: {art.fecha}</time>
             <span>·</span>
             <span>{art.lectura} de lectura</span>
@@ -134,7 +132,7 @@ export default async function ArticuloPage({ params }: Props) {
 
       {/* ── IMAGEN DESTACADA ─────────────────────────────────────────── */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-2">
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden h-52 sm:h-72 lg:h-[380px] shadow-lg">
+        <div className="relative rounded-3xl overflow-hidden h-52 sm:h-72 lg:h-[420px] shadow-[0_24px_60px_rgba(18,52,98,0.18)] ring-1 ring-navy/10">
           <Image
             src={art.imagen}
             alt={art.titulo}
@@ -153,7 +151,7 @@ export default async function ArticuloPage({ params }: Props) {
           {/* ── CONTENIDO PRINCIPAL ───────────────────────────── */}
           <article>
             {/* Extracto */}
-            <p className="font-serif text-gray-500 text-lg sm:text-xl font-light leading-relaxed italic mb-10 pb-10 border-b border-gray-100">
+            <p className="font-serif text-navy/80 text-xl sm:text-2xl font-medium leading-relaxed italic mb-10 pb-10 border-b border-navy/10">
               {art.extracto}
             </p>
 
@@ -161,12 +159,12 @@ export default async function ArticuloPage({ params }: Props) {
             <div>
               {art.contenido.map((bloque, i) => {
                 if (bloque.tipo === 'toc') return (
-                  <nav key={i} className="my-8 bg-[#f0f5fb] border border-navy/10 rounded-2xl px-6 py-5">
+                  <nav key={i} className="my-8 bg-cream border border-navy/10 rounded-3xl px-6 py-5">
                     <p className="font-sans text-navy font-semibold text-sm uppercase tracking-widest mb-3">En este artículo</p>
                     <ol className="space-y-1.5">
                       {h2s.map((h, j) => (
                         <li key={j} className="flex items-start gap-2">
-                          <span className="font-sans text-cta text-sm font-semibold shrink-0">{j + 1}.</span>
+                          <span className="font-sans text-sm font-semibold shrink-0" style={{ color: '#B8860B' }}>{j + 1}.</span>
                           <a href={`#${slugifyH2(h.texto!)}`} className="font-sans text-navy/70 hover:text-cta text-sm leading-snug transition-colors">
                             {h.texto}
                           </a>
@@ -176,26 +174,26 @@ export default async function ArticuloPage({ params }: Props) {
                   </nav>
                 )
                 if (bloque.tipo === 'h2') return (
-                  <h2 key={i} id={slugifyH2(bloque.texto!)} className="font-serif text-navy text-xl sm:text-2xl font-light mt-10 mb-4 leading-snug scroll-mt-24">
+                  <h2 key={i} id={slugifyH2(bloque.texto!)} className="font-serif text-navy text-2xl sm:text-3xl font-semibold tracking-tight mt-12 mb-4 leading-tight scroll-mt-24 [text-wrap:balance]">
                     {bloque.texto}
                   </h2>
                 )
                 if (bloque.tipo === 'h3') return (
-                  <h3 key={i} className="font-serif text-navy text-lg font-normal mt-7 mb-3 leading-snug">
+                  <h3 key={i} className="font-serif text-navy text-xl font-semibold mt-8 mb-3 leading-snug">
                     {bloque.texto}
                   </h3>
                 )
                 if (bloque.tipo === 'p') return (
-                  <p key={i} className="font-sans font-normal text-gray-600 text-base leading-relaxed mb-5">
+                  <p key={i} className="font-sans font-normal text-slate-700 text-[1.05rem] leading-relaxed mb-5">
                     {bloque.texto}
                   </p>
                 )
                 if (bloque.tipo === 'ul') return (
                   <ul key={i} className="mb-6 space-y-2 pl-1">
                     {bloque.items?.map((item, j) => (
-                      <li key={j} className="flex items-start gap-3 font-sans font-normal text-gray-600 text-base">
-                        <span className="mt-1.5 w-4 h-4 rounded-full bg-cta-light flex items-center justify-center shrink-0">
-                          <svg className="w-2.5 h-2.5 text-cta" fill="currentColor" viewBox="0 0 20 20">
+                      <li key={j} className="flex items-start gap-3 font-sans font-normal text-slate-700 text-[1.05rem]">
+                        <span className="mt-1 w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(245,200,66,0.22)' }}>
+                          <svg className="w-3 h-3" style={{ color: '#B8860B' }} fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
                         </span>
@@ -207,7 +205,7 @@ export default async function ArticuloPage({ params }: Props) {
                 if (bloque.tipo === 'ol') return (
                   <ol key={i} className="mb-6 space-y-2 pl-1">
                     {bloque.items?.map((item, j) => (
-                      <li key={j} className="flex items-start gap-3 font-sans font-normal text-gray-600 text-base">
+                      <li key={j} className="flex items-start gap-3 font-sans font-normal text-slate-700 text-[1.05rem]">
                         <span className="mt-0.5 w-6 h-6 rounded-full bg-navy flex items-center justify-center shrink-0 text-white text-xs font-sans font-medium">
                           {j + 1}
                         </span>
@@ -217,8 +215,8 @@ export default async function ArticuloPage({ params }: Props) {
                   </ol>
                 )
                 if (bloque.tipo === 'destacado') return (
-                  <blockquote key={i} className="my-8 border-l-4 border-cta bg-cta-light/30 rounded-r-2xl px-6 py-5">
-                    <p className="font-serif text-navy text-base sm:text-lg font-light leading-relaxed italic">
+                  <blockquote key={i} className="my-8 border-l-4 border-[#F5C842] bg-[#F5C842]/10 rounded-r-3xl px-6 py-5">
+                    <p className="font-serif text-navy text-lg sm:text-xl font-medium leading-relaxed italic">
                       {bloque.texto}
                     </p>
                   </blockquote>
@@ -229,13 +227,13 @@ export default async function ArticuloPage({ params }: Props) {
 
             {/* FAQs — si el artículo las tiene */}
             {art.faqs && art.faqs.length > 0 && (
-              <div className="mt-12 pt-10 border-t border-gray-100">
-                <h2 className="font-serif text-navy text-xl sm:text-2xl font-light mb-6">Preguntas frecuentes</h2>
+              <div className="mt-12 pt-10 border-t border-navy/10">
+                <h2 className="font-serif text-navy text-2xl sm:text-3xl font-semibold tracking-tight mb-6">Preguntas frecuentes</h2>
                 <div className="space-y-5">
                   {art.faqs.map((faq, i) => (
-                    <div key={i} className="border border-gray-100 rounded-2xl p-5">
-                      <h3 className="font-sans font-semibold text-navy text-base mb-2">{faq.pregunta}</h3>
-                      <p className="font-sans text-gray-600 text-sm leading-relaxed">{faq.respuesta}</p>
+                    <div key={i} className="border border-navy/10 bg-cream rounded-3xl p-5 sm:p-6">
+                      <h3 className="font-serif font-semibold text-navy text-lg mb-2">{faq.pregunta}</h3>
+                      <p className="font-sans text-slate-700 text-sm sm:text-base leading-relaxed">{faq.respuesta}</p>
                     </div>
                   ))}
                 </div>
@@ -244,7 +242,7 @@ export default async function ArticuloPage({ params }: Props) {
 
             {/* Interlinking — si el artículo tiene enlaces sugeridos */}
             {art.enlaces && art.enlaces.length > 0 && (
-              <div className="mt-10 pt-8 border-t border-gray-100">
+              <div className="mt-10 pt-8 border-t border-navy/10">
                 <p className="font-sans text-navy/40 text-[0.65rem] uppercase tracking-widest font-semibold mb-4">Artículos relacionados que te pueden interesar</p>
                 <ul className="space-y-2">
                   {art.enlaces.map((enlace, i) => (
@@ -262,14 +260,14 @@ export default async function ArticuloPage({ params }: Props) {
             )}
 
             {/* Cierre — enlaces a las ciudades */}
-            <div className="mt-12 pt-10 border-t border-gray-100">
-              <h2 className="font-serif text-navy text-xl sm:text-2xl font-light mb-6">
+            <div className="mt-12 pt-10 border-t border-navy/10">
+              <h2 className="font-serif text-navy text-2xl sm:text-3xl font-semibold tracking-tight mb-6 [text-wrap:balance]">
                 ¿Tienes un piso en Zaragoza, Huesca o Logroño?
               </h2>
               <div className="flex flex-wrap gap-3 mb-6">
                 {CIUDADES_POST.map(([nombre, href]) => (
                   <Link key={href} href={href}
-                    className="font-sans text-sm font-semibold text-navy border border-navy/15 rounded-full px-4 py-2 hover:border-cta hover:text-cta transition-colors">
+                    className="font-sans text-sm font-semibold text-navy border border-navy/15 rounded-full px-4 py-2 hover:border-[#F5C842] hover:bg-[#F5C842]/15 transition-colors">
                     {nombre}
                   </Link>
                 ))}
@@ -285,11 +283,11 @@ export default async function ArticuloPage({ params }: Props) {
           <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-6">
               {/* Mini CTA */}
-              <div className="rounded-2xl bg-navy p-6 text-center">
-                <p className="font-serif text-white text-lg font-light leading-snug mb-3">
+              <div className="rounded-3xl bg-navy p-6 text-center" style={{ backgroundImage: 'radial-gradient(ellipse at 100% 0%, rgba(245,200,66,0.18), transparent 60%)' }}>
+                <p className="font-serif text-white text-xl font-semibold leading-snug mb-3">
                   ¿Quieres cobrar el día 1 sin gestionar nada?
                 </p>
-                <p className="font-sans text-white/60 text-xs mb-5">Valoración gratuita en menos de 24 h.</p>
+                <p className="font-sans text-white/75 text-xs mb-5">Valoración gratuita en menos de 24 h.</p>
                 <CTAButton texto="Solicitar valoración →" className="btn-cta-gold text-sm py-3 px-5 w-full" />
               </div>
               {/* Artículos relacionados */}
@@ -303,7 +301,7 @@ export default async function ArticuloPage({ params }: Props) {
                         <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-navy-50">
                           <Image src={rel.imagen} alt={rel.titulo} fill sizes="56px" className="object-cover group-hover:scale-105 transition-transform duration-300" />
                         </div>
-                        <p className="font-serif text-navy text-sm font-light leading-snug group-hover:text-cta transition-colors">
+                        <p className="font-serif text-navy text-base font-semibold leading-snug">
                           {rel.titulo}
                         </p>
                       </Link>
@@ -318,20 +316,20 @@ export default async function ArticuloPage({ params }: Props) {
 
         {/* Artículos relacionados — solo móvil/tablet */}
         {relacionados.length > 0 && (
-          <div className="mt-14 pt-10 border-t border-gray-100 lg:hidden">
+          <div className="mt-14 pt-10 border-t border-navy/10 lg:hidden">
             <span className="section-label">Artículos relacionados</span>
             <div className="grid sm:grid-cols-3 gap-4 mt-5">
               {relacionados.map(rel => (
                 <Link key={rel.slug} href={`/blog/${rel.slug}`}
-                  className="group flex flex-col bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md hover:border-cta/15 transition-all duration-300">
+                  className="group flex flex-col bg-white rounded-3xl border border-navy/10 overflow-hidden shadow-[0_8px_32px_rgba(18,52,98,0.06)] hover:shadow-[0_16px_48px_rgba(18,52,98,0.12)] transition-all duration-300">
                   <div className="relative h-32 overflow-hidden bg-navy-50 shrink-0">
                     <Image src={rel.imagen} alt={rel.titulo} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="p-4">
-                    <span className={`inline-block text-[0.6rem] font-sans font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full mb-2 ${categoriaColor[rel.categoria] ?? 'bg-gray-100 text-gray-500'}`}>
+                    <span className={`inline-block text-[0.6rem] font-sans font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full mb-2 ${chipCategoria}`}>
                       {rel.categoria}
                     </span>
-                    <h3 className="font-serif text-navy text-sm font-normal leading-snug group-hover:text-cta transition-colors">
+                    <h3 className="font-serif text-navy text-base font-semibold leading-snug">
                       {rel.titulo}
                     </h3>
                   </div>

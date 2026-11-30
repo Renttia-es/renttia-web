@@ -28,14 +28,7 @@ export const metadata: Metadata = {
   },
   description:
     'Renttia gestiona tu piso en Zaragoza, Huesca y Logroño. Alquiler de habitaciones premium: cobras el día 1, sin impagos y sin llamadas. Gestión profesional de inmuebles.',
-  icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.png', type: 'image/png' },
-    ],
-    shortcut: '/favicon.ico',
-    apple: '/favicon.png',
-  },
+  // Iconos: los genera Next a partir de app/favicon.ico, app/icon.png y app/apple-icon.png.
   openGraph: {
     type: 'website',
     locale: 'es_ES',

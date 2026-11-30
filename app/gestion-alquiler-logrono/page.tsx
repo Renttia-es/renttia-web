@@ -20,6 +20,7 @@ export default function LogronoPage() {
     <LandingPropietario
       ciudad="Logroño"
       slug="logrono"
+      heroImagen="/hab-6.jpg"
       eyebrow="Logroño · el casero no tienes que ser tú"
       h1="Gestión de alquiler en Logroño con renta garantizada"
       heroSubtitulo="La ciudad es corta y el aviso te pilla igual. Firmamos nosotros. La renta entra el día 1 y el teléfono del piso deja de ser el tuyo."

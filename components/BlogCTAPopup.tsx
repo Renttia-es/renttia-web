@@ -39,7 +39,7 @@ export default function BlogCTAPopup() {
           <span className="font-sans text-[0.65rem] font-semibold uppercase tracking-widest text-white/40 mb-3 block">
             Tu inquilino perfecto
           </span>
-          <h2 className="font-serif text-white text-2xl sm:text-3xl font-light mb-3 leading-snug">
+          <h2 className="font-serif text-white text-2xl sm:text-3xl font-semibold tracking-tight mb-3 leading-snug">
             ¿Tienes un piso en Zaragoza o Huesca?
           </h2>
           <p className="font-sans text-white/60 text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
@@ -73,7 +73,7 @@ export default function BlogCTAPopup() {
               </svg>
             </button>
 
-            <h3 className="font-serif text-navy text-xl sm:text-2xl font-light mb-1">
+            <h3 className="font-serif text-navy text-xl sm:text-2xl font-semibold mb-1">
               Te llamamos nosotros
             </h3>
             <p className="font-sans text-gray-400 text-sm mb-6">
