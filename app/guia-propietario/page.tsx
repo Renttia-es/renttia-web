@@ -3,8 +3,7 @@
 import { useState, useRef, useEffect, type ReactNode } from 'react'
 import {
   LandingHeader, StickyCTA, TickerStrip,
-  AntesDespues, Proceso, QuienesSomos, Reviews,
-  FAQSection, LandingFooter,
+  AntesDespues, Proceso, QuienesSomos, FAQSection, LandingFooter,
   FormSection, LeadForm,
   type Paso, type EstadoOpcion, type Faq,
 } from '@/components/landing/LandingSections'
@@ -482,7 +481,6 @@ export default function GuiaPropietarioPage() {
 
       <Proceso pasos={pasos} claro />
       <QuienesSomos azul />
-      <Reviews />
       <FAQSection faqs={faqs} />
 
       <FormSection

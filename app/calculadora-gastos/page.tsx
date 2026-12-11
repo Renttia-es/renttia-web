@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import {
   CallPopup, LandingHeader, StickyCTA, TickerStrip, Beneficios, AntesDespues,
-  Proceso, QuienesSomos, Reviews, FAQSection, LandingFooter,
+  Proceso, QuienesSomos, FAQSection, LandingFooter,
   LeadForm, FormSection, faqsCompletas,
   type Beneficio, type Paso, type EstadoOpcion,
 } from '@/components/landing/LandingSections'
@@ -138,7 +138,6 @@ export default function CalculadoraGastosPage() {
       <AntesDespues />
       <Proceso pasos={pasos} />
       <QuienesSomos />
-      <Reviews />
 
       <FormSection innerRef={formRef} titulo="Deja de perder dinero con tu piso" texto="Déjanos tus datos y te llamamos en menos de 24 horas. Sin compromiso.">
         <LeadForm fuente={FUENTE} estadoOpciones={estadoOpciones} />

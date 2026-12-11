@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import {
   CallPopup, LandingHeader, StickyCTA, TickerStrip, Beneficios, AntesDespues,
-  Proceso, QuienesSomos, Reviews, FAQSection, LandingFooter,
+  Proceso, QuienesSomos, FAQSection, LandingFooter,
   LeadForm, FormSection, faqsCompletas,
   type Beneficio, type Paso, type EstadoOpcion,
 } from '@/components/landing/LandingSections'
@@ -142,7 +142,6 @@ export default function GestionHabitacionesPage() {
       <AntesDespues />
       <Proceso pasos={pasos} />
       <QuienesSomos />
-      <Reviews />
 
       <FormSection innerRef={formRef} titulo="Deja la normativa en nuestras manos" texto="Te explicamos cómo funciona y qué renta podrías cobrar. Sin compromiso.">
         <LeadForm fuente={FUENTE} estadoOpciones={estadoOpciones} />
