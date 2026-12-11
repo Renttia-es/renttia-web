@@ -23,11 +23,11 @@ export default function HuescaPage() {
       heroImagen="/hab-3.jpg"
       eyebrow="Huesca · desde Jaca, no de paso"
       h1="Gestión de alquiler en Huesca con renta garantizada"
-      heroSubtitulo="Muchos llevan meses sin abrirse o vienen de una herencia. Nacimos en Jaca. Lo vemos, lo ponemos al día si hace falta y firmamos nosotros."
+      heroSubtitulo="Somos un equipo aragonés: conocemos la ciudad y a sus inquilinos, estudiantes del campus y profesionales que llegan a trabajar. Te alquilamos el piso, aunque lleve meses cerrado o venga de una herencia, y cobras del 1 al 5 de cada mes."
       bullets={[
         'Si el piso lleva cerrado, lo abrimos nosotros',
         'Un lavado de cara si lo necesita, sin adelantar dinero',
-        'La renta entra el día 1',
+        'Cobras del 1 al 5 de cada mes',
         'Mínimo: 3 habitaciones, más el salón',
       ]}
       formTexto="Cerrado, heredado o ya alquilado. Te llamamos en menos de 24 horas."
@@ -46,7 +46,7 @@ export default function HuescaPage() {
           texto: 'Humedad, muebles viejos, una cocina que ya no se puede enseñar.',
         },
       ]}
-      solucionTexto="No es una oficina que visita Huesca de vez en cuando. Nacimos en Jaca. El contrato es con nosotros, la renta entra el día 1 y el día a día del piso lo llevamos nosotros."
+      solucionTexto="No es una oficina que visita Huesca de vez en cuando. Nacimos en Jaca. El contrato es con nosotros, la renta entra cada mes y el día a día del piso lo llevamos nosotros."
       ventajasCopy={[
         {
           titulo: 'Aunque lleve meses cerrado',
@@ -58,7 +58,7 @@ export default function HuescaPage() {
         },
         {
           titulo: 'La renta no espera a llenarlo',
-          texto: 'El día 1 cobras, aunque todavía quede una habitación por ocupar.',
+          texto: 'Cobras del 1 al 5 de cada mes, aunque todavía quede una habitación por ocupar.',
         },
         {
           titulo: 'Desde cerca, no de paso',
@@ -73,10 +73,20 @@ export default function HuescaPage() {
           texto: 'Luz, agua, gas e internet, desde la firma.',
         },
       ]}
-      mercadoH2="El mercado del alquiler en Huesca"
-      mercadoTexto="Campus, el San Jorge y quien baja del Pirineo a vivir en la ciudad. La habitación se pide. Lo que suele faltar es quien se ocupe del piso. Hacen falta 3 habitaciones y el salón. Si lleva tiempo cerrado, lo vemos igual."
+      mercadoH2="El mercado del alquiler en Huesca (datos 2026)"
+      mercadoTexto="El alquiler en Huesca ciudad estaba en 9,4 €/m² en junio de 2026, un 5,0 % más que un año antes, tras tocar 9,9 €/m² en marzo. Es más barato que Zaragoza, y por eso el alquiler por habitaciones marca más diferencia frente al alquiler del piso entero. Igual que en Zaragoza, en Aragón no hay zonas tensionadas declaradas."
+      mercadoCierre="Campus, el San Jorge y quien baja del Pirineo a vivir en la ciudad: la habitación se pide. Lo que suele faltar es quien se ocupe del piso. Hacen falta 3 habitaciones y el salón. Si lleva tiempo cerrado, lo vemos igual."
+      mercadoFuente="idealista, informe de precios de alquiler de junio de 2026."
       comparativaH2="Renttia frente a otras opciones en Huesca"
-      comparativaIntro="En Huesca mucha gente alquila a alguien conocido y se queda sin red. Un seguro cubre una parte, tarde. Con nosotros el contrato es directo y la renta entra el día 1."
+      comparativaIntro="En Huesca la alternativa habitual es alquilar tú mismo o a través de una inmobiliaria que cobra una comisión y no garantiza la renta. Con Renttia, la renta está garantizada y la gestión es nuestra."
+      faqsCiudad={[
+        { pregunta: '¿Trabajáis solo en Huesca capital?', respuesta: 'Sí, de momento solo trabajamos en Huesca capital.' },
+        { pregunta: '¿Hay demanda de habitaciones en Huesca?', respuesta: 'Sí: estudiantes del campus de Huesca y profesionales con contrato temporal.' },
+        { pregunta: '¿Cuánto se paga por un piso en Huesca?', respuesta: 'La media de oferta está en 9,4 €/m² (idealista, junio de 2026). Para tu piso concreto, te damos cifra en 24 horas.' },
+        { pregunta: '¿Hay tope al precio del alquiler en Huesca?', respuesta: 'No por zona tensionada: Aragón no ha declarado ninguna. Sí se aplican los límites generales de actualización de la renta.' },
+        { pregunta: '¿Qué pasa si un inquilino no paga?', respuesta: 'Tu renta no cambia: el contrato es con Renttia y somos nosotros quienes reclamamos.' },
+        { pregunta: '¿Quién pone los muebles?', respuesta: 'Renttia, a su cargo, igual que la pintura, el wifi y los suministros.' },
+      ]}
       faqExtra={{
         pregunta: '¿Y si el piso es de un familiar que ya no está?',
         respuesta: 'Lo vemos igual. Heredado o cerrado encaja si tiene 3 habitaciones y salón.',

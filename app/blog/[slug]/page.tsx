@@ -54,6 +54,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // Mismo chip para todas las categorías, con el dorado de la home.
 const chipCategoria = 'bg-[#F5C842]/25 text-navy'
 
+// Convierte los enlaces escritos como [texto](/ruta) en enlaces reales dentro del párrafo.
+function conEnlaces(texto: string) {
+  const partes = texto.split(/(\[[^\]]+\]\([^)]+\))/g)
+  return partes.map((parte, i) => {
+    const m = parte.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+    if (!m) return parte
+    return (
+      <Link key={i} href={m[2]} className="text-navy font-medium underline underline-offset-4 decoration-[#F5C842] decoration-2 hover:decoration-navy transition-colors">
+        {m[1]}
+      </Link>
+    )
+  })
+}
+
 function slugifyH2(texto: string) {
   return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
@@ -66,13 +80,15 @@ export default async function ArticuloPage({ params }: Props) {
   const h2s = art.contenido.filter(b => b.tipo === 'h2' && b.texto)
 
   const fechaIso = fechaAIso(art.fecha)
+  const actualizadoIso = fechaAIso(art.actualizado ?? art.fecha)
   const blogPostingSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: art.titulo,
     description: art.metaDescription,
     datePublished: fechaIso,
-    dateModified: fechaIso,
+    dateModified: actualizadoIso,
+    author: { '@type': 'Organization', name: art.autor, url: SITE_URL },
     publisher: {
       '@type': 'Organization',
       name: 'Renttia',
@@ -121,7 +137,15 @@ export default async function ArticuloPage({ params }: Props) {
             {art.titulo}
           </h1>
           <div className="flex flex-wrap items-center gap-2 text-xs font-sans text-white/70">
+            <span>Por <span className="text-white font-medium">{art.autor}</span></span>
+            <span>·</span>
             <time dateTime={fechaIso.slice(0, 10)}>Publicado: {art.fecha}</time>
+            {art.actualizado && art.actualizado !== art.fecha && (
+              <>
+                <span>·</span>
+                <time dateTime={actualizadoIso.slice(0, 10)}>Actualizado: {art.actualizado}</time>
+              </>
+            )}
             <span>·</span>
             <span>{art.lectura} de lectura</span>
           </div>
@@ -185,7 +209,7 @@ export default async function ArticuloPage({ params }: Props) {
                 )
                 if (bloque.tipo === 'p') return (
                   <p key={i} className="font-sans font-normal text-slate-700 text-[1.05rem] leading-relaxed mb-5">
-                    {bloque.texto}
+                    {conEnlaces(bloque.texto!)}
                   </p>
                 )
                 if (bloque.tipo === 'ul') return (
@@ -197,7 +221,7 @@ export default async function ArticuloPage({ params }: Props) {
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
                         </span>
-                        {item}
+                        {conEnlaces(item)}
                       </li>
                     ))}
                   </ul>
@@ -209,7 +233,7 @@ export default async function ArticuloPage({ params }: Props) {
                         <span className="mt-0.5 w-6 h-6 rounded-full bg-navy flex items-center justify-center shrink-0 text-white text-xs font-sans font-medium">
                           {j + 1}
                         </span>
-                        {item}
+                        {conEnlaces(item)}
                       </li>
                     ))}
                   </ol>
@@ -217,7 +241,7 @@ export default async function ArticuloPage({ params }: Props) {
                 if (bloque.tipo === 'destacado') return (
                   <blockquote key={i} className="my-8 border-l-4 border-[#F5C842] bg-[#F5C842]/10 rounded-r-3xl px-6 py-5">
                     <p className="font-serif text-navy text-lg sm:text-xl font-medium leading-relaxed italic">
-                      {bloque.texto}
+                      {conEnlaces(bloque.texto!)}
                     </p>
                   </blockquote>
                 )
@@ -233,7 +257,7 @@ export default async function ArticuloPage({ params }: Props) {
                   {art.faqs.map((faq, i) => (
                     <div key={i} className="border border-navy/10 bg-cream rounded-3xl p-5 sm:p-6">
                       <h3 className="font-serif font-semibold text-navy text-lg mb-2">{faq.pregunta}</h3>
-                      <p className="font-sans text-slate-700 text-sm sm:text-base leading-relaxed">{faq.respuesta}</p>
+                      <p className="font-sans text-slate-700 text-sm sm:text-base leading-relaxed">{conEnlaces(faq.respuesta)}</p>
                     </div>
                   ))}
                 </div>
@@ -285,7 +309,7 @@ export default async function ArticuloPage({ params }: Props) {
               {/* Mini CTA */}
               <div className="rounded-3xl bg-navy p-6 text-center" style={{ backgroundImage: 'radial-gradient(ellipse at 100% 0%, rgba(245,200,66,0.18), transparent 60%)' }}>
                 <p className="font-serif text-white text-xl font-semibold leading-snug mb-3">
-                  ¿Quieres cobrar el día 1 sin gestionar nada?
+                  ¿Quieres cobrar cada mes sin gestionar nada?
                 </p>
                 <p className="font-sans text-white/75 text-xs mb-5">Valoración gratuita en menos de 24 h.</p>
                 <CTAButton texto="Solicitar valoración →" className="btn-cta-gold text-sm py-3 px-5 w-full" />

@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import {
   CallPopup, LandingHeader, StickyCTA, TickerStrip, Beneficios, AntesDespues,
-  Proceso, QuienesSomos, Reviews, FAQSection, LandingFooter,
+  Proceso, QuienesSomos, FAQSection, LandingFooter,
   LeadForm, FormSection, faqsCompletas,
   type Beneficio, type Paso, type EstadoOpcion,
 } from '@/components/landing/LandingSections'
@@ -185,7 +185,6 @@ export default function ReformaIncluidaPage() {
       <AntesDespues />
       <Proceso pasos={pasos} />
       <QuienesSomos />
-      <Reviews />
 
       <FormSection innerRef={formRef} titulo="Cuéntanos el estado de tu piso" texto="Te llamamos en menos de 24 horas con una propuesta real. Sin compromiso.">
         <LeadForm fuente={FUENTE} estadoOpciones={estadoOpciones} />

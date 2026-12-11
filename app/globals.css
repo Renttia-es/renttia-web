@@ -292,18 +292,10 @@
   }
 }
 
-/* ── Animaciones ticker / reviews ──────────────────────────── */
+/* ── Animación ticker ───────────────────────────────────── */
 @keyframes ticker {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
-}
-@keyframes scrollLeft {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-@keyframes scrollRight {
-  0%   { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
 }
 .ticker-track {
   display: flex;
@@ -311,14 +303,6 @@
   animation: ticker 28s linear infinite;
 }
 .ticker-track:hover { animation-play-state: paused; }
-.reviews-left  { display: flex; width: max-content; animation: scrollLeft  45s linear infinite; }
-.reviews-right { display: flex; width: max-content; animation: scrollRight 45s linear infinite; }
-.reviews-left:hover,
-.reviews-right:hover { animation-play-state: paused; }
-@media (hover: none) {
-  .reviews-left,
-  .reviews-right { animation-play-state: paused; }
-}
 
 /* ── Scrollbar minimalista ──────────────────────────────────── */
 ::-webkit-scrollbar { width: 3px; }

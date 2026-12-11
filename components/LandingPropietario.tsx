@@ -27,52 +27,47 @@ interface LandingPropietarioProps {
   mercadoH2?: string
   mercadoCierre?: string
   faqExtra?: { pregunta: string; respuesta: string }
+  /** Preguntas frecuentes propias de la ciudad (plan SEO). Van antes de las comunes. */
+  faqsCiudad?: { pregunta: string; respuesta: string }[]
+  /** Fuente de los datos de mercado, visible bajo el texto. */
+  mercadoFuente?: string
+  /** Tabla propia de la comparativa (p. ej. ALZA en Zaragoza). Si no hay, se usa la general. */
+  comparativaTabla?: { columnas: string[]; filas: { criterio: string; valores: string[] }[] }
   eyebrow?: string
 }
 
+// Preguntas comunes a todas las ciudades. Las propias de cada ciudad van antes.
 function getFaqs() {
   return [
     {
       pregunta: '¿Qué es Renttia y en qué se diferencia de una inmobiliaria?',
-      respuesta: 'No somos una agencia ni buscamos inquilinos tradicionales. Renttia se convierte en tu único inquilino. Te pagamos el alquiler cada mes directamente como empresa y gestionamos el piso por completo, eliminando todos tus riesgos.',
+      respuesta: 'Una inmobiliaria te busca inquilino y cobra una comisión; si luego no paga, el problema vuelve a ser tuyo. Renttia firma el contrato contigo, te paga la renta pactada cada mes y se ocupa del piso de principio a fin.',
     },
     {
-      pregunta: '¿Cómo me garantizáis que cobraré mi alquiler todos los meses?',
-      respuesta: 'Tu contrato es con Renttia, no con un particular. Te pagamos el día estipulado, esté el piso ocupado o vacío. Si surge cualquier problema de impago con los residentes, lo asumimos nosotros.',
+      pregunta: '¿Cuándo cobro?',
+      respuesta: 'Entre el día 1 y el 5 de cada mes, desde el primer mes de contrato. Cobras aunque una habitación esté vacía o un inquilino se retrase.',
     },
     {
-      pregunta: '¿Qué pasa si un residente no paga?',
-      respuesta: 'Ese es un problema exclusivamente nuestro. Tú sigues recibiendo tu renta íntegra cada mes según lo pactado.',
+      pregunta: '¿Cuánto dura el contrato?',
+      respuesta: 'Entre 5 y 10 años. Al terminar se renueva solo por periodos de un año, salvo que una de las partes avise antes.',
     },
     {
-      pregunta: '¿Quién se encarga del mantenimiento y los desperfectos diarios?',
-      respuesta: 'Nosotros nos ocupamos del mantenimiento ordinario, las reparaciones por uso y la limpieza periódica del piso. Nos interesa que la vivienda esté siempre en perfecto estado, por lo que mantendrá o mejorará su valor.',
-    },
-    {
-      pregunta: '¿Cómo seleccionáis a las personas que van a vivir en mi piso?',
-      respuesta: 'Filtramos de forma muy estricta a los residentes potenciales. Buscamos exclusivamente perfiles cualificados, solventes y con estancia temporal, como jóvenes profesionales, sanitarios o estudiantes.',
-    },
-    {
-      pregunta: '¿Qué pasa si un residente causa problemas en la vivienda o con la comunidad de vecinos?',
-      respuesta: 'Nosotros nos encargamos de la gestión, la sustitución del residente y cualquier inconveniente de forma rápida y sin que tú tengas que hacer nada.',
-    },
-    {
-      pregunta: '¿Cómo recupero mi vivienda al finalizar el contrato?',
-      respuesta: 'Al terminar el periodo acordado, te devolvemos las llaves con el piso en el mismo estado —o mejor— en el que nos lo entregaste, completamente limpio y listo.',
+      pregunta: '¿Cómo recupero mi vivienda al terminar el contrato?',
+      respuesta: 'Te devolvemos las llaves con el piso en el mismo estado o mejor que cuando lo recibimos, con el desgaste normal del uso.',
     },
   ]
 }
 
-// Comparativa cualitativa (sin cifras): alquiler tradicional vs seguro de impago vs Renttia.
-const comparativa = {
-  columnas: ['Alquiler tradicional', 'Seguro de impago', 'Renttia'],
+// Comparativa general del plan SEO (la misma que en la home).
+const comparativaGeneral = {
+  columnas: ['Alquilas tú a un particular', 'Seguro de impago', 'Renttia'],
   filas: [
-    { criterio: 'Quién te paga la renta', tradicional: 'El inquilino, cuando puede y quiere', seguro: 'El inquilino; la aseguradora solo tras meses de impago y trámites', renttia: 'Renttia, como empresa, cada mes' },
-    { criterio: 'Riesgo de impago', tradicional: 'Lo asumes tú', seguro: 'Cubierto en parte y con un límite de meses', renttia: 'Lo asumimos nosotros por completo' },
-    { criterio: 'Inquiokupación', tradicional: 'Posible y difícil de resolver', seguro: 'No la evita; solo cubre rentas hasta cierto punto', renttia: 'Estancia temporal y acceso a las zonas comunes' },
-    { criterio: 'Gestión de inquilinos y averías', tradicional: 'Tuya o de una inmobiliaria', seguro: 'Tuya', renttia: 'Nuestra: tú no recibes llamadas' },
-    { criterio: 'Puesta a punto del piso', tradicional: 'A tu cargo', seguro: 'A tu cargo', renttia: 'A nuestro cargo, antes de entrar' },
-    { criterio: 'Requisitos al inquilino (nóminas, avales)', tradicional: 'Los valoras tú', seguro: 'Scoring estricto; muchos inquilinos no lo pasan', renttia: 'Ninguno para ti: el contrato es con nosotros' },
+    { criterio: 'Quién firma contigo', valores: ['Un inquilino particular', 'Un inquilino particular', 'Renttia, una empresa'] },
+    { criterio: 'Si no paga', valores: ['Reclamas tú y vas a juicio', 'Cobras tras la franquicia y hasta el límite de la póliza', 'Renttia te paga igual, del día 1 al 5'] },
+    { criterio: 'Si el piso queda vacío', valores: ['No cobras', 'No cobras', 'Cobras igual'] },
+    { criterio: 'Llamadas y averías', valores: ['Las atiendes tú', 'Las atiendes tú', 'Las atiende Renttia'] },
+    { criterio: 'Requisitos', valores: ['Los que pidas', 'El inquilino debe pasar el estudio de la aseguradora', 'Sin estudio de solvencia ni avales'] },
+    { criterio: 'Coste para ti', valores: ['Tu tiempo', 'La prima del seguro', 'Sin coste'] },
   ],
 }
 
@@ -113,8 +108,8 @@ const ventajas = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
-    titulo: 'Cobras el día 1',
-    texto: 'Te paga una empresa, no una persona. El día 1 entra la renta, haya habitaciones libres o no.',
+    titulo: 'Cobras del 1 al 5',
+    texto: 'Te paga una empresa, no una persona. La renta entra cada mes, haya habitaciones libres o no.',
   },
   {
     icon: (
@@ -204,9 +199,13 @@ export default function LandingPropietario({
   mercadoH2,
   mercadoCierre,
   faqExtra,
+  faqsCiudad,
+  mercadoFuente,
+  comparativaTabla,
   eyebrow,
 }: LandingPropietarioProps) {
-  const faqs = [...(faqExtra ? [faqExtra] : []), ...getFaqs()]
+  const faqs = [...(faqsCiudad ?? []), ...(faqExtra ? [faqExtra] : []), ...getFaqs()]
+  const tabla = comparativaTabla ?? comparativaGeneral
   const bulletsFinal = bullets ?? [
     'Somos nosotros tu inquilino: firmamos, tú cobras',
     'Un solo contrato, de larga duración',
@@ -238,7 +237,7 @@ export default function LandingPropietario({
 
         <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 lg:pt-28 lg:pb-16">
           <div className="mb-6 fade-in">
-            <Breadcrumbs items={[{ name: 'Gestión de alquileres con renta garantizada', href: '/' }, { name: `Gestión de alquiler en ${ciudad}`, href: `/gestion-alquiler-${slug}` }]} />
+            <Breadcrumbs items={[{ name: 'Inicio', href: '/' }, { name: `Gestión en ${ciudad}`, href: `/gestion-alquiler-${slug}` }]} />
           </div>
           <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center">
             {/* Copy */}
@@ -254,8 +253,8 @@ export default function LandingPropietario({
 
               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-5 fade-up fade-up-delay-2">
                 <dl className="glass-card-dark rounded-2xl px-5 py-4 shrink-0">
-                  <dd className="font-serif text-2xl sm:text-3xl font-semibold leading-none" style={{ color: GOLD }}>Día 1</dd>
-                  <dt className="font-sans text-xs text-white/75 mt-2">Entra la renta</dt>
+                  <dd className="font-serif text-2xl sm:text-3xl font-semibold leading-none" style={{ color: GOLD }}>Del 1 al 5</dd>
+                  <dt className="font-sans text-xs text-white/75 mt-2">Cobras cada mes</dt>
                 </dl>
                 <ul className="space-y-2.5">
                   {bulletsFinal.map(t => (
@@ -335,7 +334,7 @@ export default function LandingPropietario({
               {solucionH2 ?? `Cómo trabajamos en ${ciudad}`}
             </h2>
             <p className="font-sans text-white/90 text-lg leading-relaxed mt-5 max-w-xl">
-              {solucionTexto ?? 'Firmamos el contrato contigo y pasamos a ser tu inquilino. La renta entra el día 1 y el día a día del piso lo llevamos nosotros.'}
+              {solucionTexto ?? 'Firmamos el contrato contigo y pasamos a ser tu inquilino. Cobras del 1 al 5 de cada mes y el día a día del piso lo llevamos nosotros.'}
             </p>
           </div>
         </Reveal>
@@ -404,6 +403,9 @@ export default function LandingPropietario({
             {mercadoCierre && (
               <p className="font-sans text-white/85 text-base leading-relaxed mt-4">{mercadoCierre}</p>
             )}
+            {mercadoFuente && (
+              <p className="font-sans text-white/55 text-xs mt-3">Fuente: {mercadoFuente}</p>
+            )}
             <p className="font-sans text-white/85 text-base leading-relaxed mt-4">
               Antes de decidir, lee la{' '}
               <Link href="/blog/ley-de-vivienda-alquiler" className="underline underline-offset-4 decoration-white/40 hover:text-white">
@@ -436,15 +438,15 @@ export default function LandingPropietario({
             </p>
           </Reveal>
           <Reveal className="overflow-x-auto rounded-[1.5rem] border border-navy/10 bg-white shadow-[0_8px_32px_rgba(18,52,98,0.08)]">
-            <table className="w-full min-w-[680px] border-collapse text-left">
+            <table className="w-full min-w-[560px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-navy/10">
                   <th className="font-sans text-xs font-bold uppercase tracking-widest text-navy/50 p-4 sm:p-5">Qué comparar</th>
-                  {comparativa.columnas.map((col, i) => (
+                  {tabla.columnas.map((col, i) => (
                     <th
                       key={col}
-                      className={`font-serif text-base sm:text-lg font-semibold p-4 sm:p-5 ${i === 2 ? 'text-navy' : 'text-navy/60'}`}
-                      style={i === 2 ? { backgroundColor: GOLD } : undefined}
+                      className={`font-serif text-base sm:text-lg font-semibold p-4 sm:p-5 ${i === tabla.columnas.length - 1 ? 'text-navy' : 'text-navy/60'}`}
+                      style={i === tabla.columnas.length - 1 ? { backgroundColor: GOLD } : undefined}
                     >
                       {col}
                     </th>
@@ -452,12 +454,21 @@ export default function LandingPropietario({
                 </tr>
               </thead>
               <tbody>
-                {comparativa.filas.map((f, i) => (
+                {tabla.filas.map((f, i) => (
                   <tr key={f.criterio} className={i % 2 === 1 ? 'bg-cream' : ''}>
                     <th scope="row" className="font-sans text-sm font-semibold text-navy p-4 sm:p-5 align-top">{f.criterio}</th>
-                    <td className="font-sans text-sm text-slate-500 leading-relaxed p-4 sm:p-5 align-top">{f.tradicional}</td>
-                    <td className="font-sans text-sm text-slate-500 leading-relaxed p-4 sm:p-5 align-top">{f.seguro}</td>
-                    <td className="font-sans text-sm text-navy font-medium leading-relaxed p-4 sm:p-5 align-top" style={{ backgroundColor: 'rgba(245,200,66,0.14)' }}>{f.renttia}</td>
+                    {f.valores.map((v, j) => {
+                      const nuestra = j === f.valores.length - 1
+                      return (
+                        <td
+                          key={j}
+                          className={`font-sans text-sm leading-relaxed p-4 sm:p-5 align-top ${nuestra ? 'text-navy font-medium' : 'text-slate-500'}`}
+                          style={nuestra ? { backgroundColor: 'rgba(245,200,66,0.14)' } : undefined}
+                        >
+                          {v}
+                        </td>
+                      )
+                    })}
                   </tr>
                 ))}
               </tbody>
@@ -496,7 +507,7 @@ export default function LandingPropietario({
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[50rem] h-[50rem] rounded-full" style={{ background: 'radial-gradient(circle, rgba(245,200,66,0.12), transparent 60%)' }} />
         <Reveal className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <p className="font-serif text-white text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] [text-wrap:balance]">
-            Tu piso en {ciudad}, <span className="serif-italic" style={{ color: GOLD }}>la renta el día 1</span>
+            Tu piso en {ciudad}, <span className="serif-italic" style={{ color: GOLD }}>la renta cada mes</span>
           </p>
           <p className="font-sans text-white/85 text-lg mt-6">Valoración gratuita. Respuesta en 24 horas. Sin compromiso.</p>
           <div className="mt-8 flex justify-center">
